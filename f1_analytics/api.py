@@ -34,7 +34,7 @@ def get_years(request):
 def get_meetings(request, year: int):
     meetings = fetch_meetings(year)
     return [MeetingSchema(
-        meeting_key=m.get('meeting_key'),
+        meeting_key=str(m.get('meeting_key')),
         meeting_name=m.get('meeting_name'),
         circuit_short_name=m.get('circuit_short_name', 'TBA'),
         year=m.get('year')
@@ -44,7 +44,7 @@ def get_meetings(request, year: int):
 def get_sessions(request, meeting_key: str):
     sessions = fetch_sessions(meeting_key)
     return [SessionSchema(
-        session_key=s.get('session_key'),
+        session_key=str(s.get('session_key')),
         session_name=s.get('session_name'),
         session_type=s.get('session_type')
     ) for s in sessions]
