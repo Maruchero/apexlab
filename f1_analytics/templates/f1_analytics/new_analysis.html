@@ -1,0 +1,201 @@
+{% extends 'f1_analytics/base.html' %}
+
+{% block title %}New Analysis - ApexLab{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold mb-2">Create New Analysis</h1>
+    <p class="text-gray-400">Select session and drivers to compare telemetry</p>
+</div>
+
+<form id="analysisForm" method="POST" class="max-w-2xl">
+    {% csrf_token %}
+    
+    <div class="mb-6">
+        <label for="title" class="block text-sm font-semibold mb-2">Analysis Title</label>
+        <input type="text" id="title" name="title" placeholder="e.g., Verstappen vs Hamilton - Australia Race" 
+               class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 placeholder-gray-500 focus:outline-none focus:border-blue-500"
+               required>
+    </div>
+
+    <div class="mb-6">
+        <label for="year" class="block text-sm font-semibold mb-2">Year</label>
+        <select id="year" name="year" 
+                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
+                required>
+            <option value="">-- Select a year --</option>
+        </select>
+    </div>
+
+    <div class="mb-6">
+        <label for="meeting" class="block text-sm font-semibold mb-2">Meeting (Race)</label>
+        <select id="meeting" name="meeting" 
+                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
+                required disabled>
+            <option value="">-- Select a meeting --</option>
+        </select>
+    </div>
+
+    <div class="mb-6">
+        <label for="session" class="block text-sm font-semibold mb-2">Session</label>
+        <select id="session" name="session" 
+                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
+                required disabled>
+            <option value="">-- Select a session --</option>
+        </select>
+    </div>
+
+    <div class="mb-6">
+        <label for="driver1" class="block text-sm font-semibold mb-2">Driver 1</label>
+        <select id="driver1" name="driver_1" 
+                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
+                required disabled>
+            <option value="">-- Select driver 1 --</option>
+        </select>
+    </div>
+
+    <div class="mb-6">
+        <label for="driver2" class="block text-sm font-semibold mb-2">Driver 2</label>
+        <select id="driver2" name="driver_2" 
+                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
+                required disabled>
+            <option value="">-- Select driver 2 --</option>
+        </select>
+    </div>
+
+    <div class="mb-6">
+        <label for="lap" class="block text-sm font-semibold mb-2">Lap Number</label>
+        <input type="number" id="lap" name="lap_number" value="1" min="1" 
+               class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
+               required>
+    </div>
+
+    <input type="hidden" id="session_key" name="session_key" required>
+
+    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded">
+        Load Analysis
+    </button>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const API_BASE = '/api/';
+
+async function loadYears() {
+    try {
+        const response = await fetch(API_BASE + 'years');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const years = await response.json();
+        const select = document.getElementById('year');
+        select.innerHTML = '<option value="">-- Select a year --</option>';
+        years.forEach(year => {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            select.appendChild(option);
+        });
+        console.log('Loaded years:', years);
+    } catch (error) {
+        console.error('Error loading years:', error);
+    }
+}
+
+document.getElementById('year').addEventListener('change', async function() {
+    const year = this.value;
+    if (!year) {
+        document.getElementById('meeting').disabled = true;
+        document.getElementById('meeting').innerHTML = '<option value="">-- Select a meeting --</option>';
+        return;
+    }
+    try {
+        const response = await fetch(API_BASE + `meetings/${year}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const meetings = await response.json();
+        const select = document.getElementById('meeting');
+        select.innerHTML = '<option value="">-- Select a meeting --</option>';
+        meetings.forEach(meeting => {
+            const option = document.createElement('option');
+            option.value = meeting.meeting_key;
+            option.textContent = `${meeting.meeting_name} (${meeting.circuit_short_name})`;
+            select.appendChild(option);
+        });
+        select.disabled = false;
+        console.log('Loaded meetings:', meetings);
+    } catch (error) {
+        console.error('Error loading meetings:', error);
+    }
+});
+
+document.getElementById('meeting').addEventListener('change', async function() {
+    const meeting_key = this.value;
+    if (!meeting_key) {
+        document.getElementById('session').disabled = true;
+        document.getElementById('session').innerHTML = '<option value="">-- Select a session --</option>';
+        return;
+    }
+    try {
+        const response = await fetch(API_BASE + `sessions/${meeting_key}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const sessions = await response.json();
+        const select = document.getElementById('session');
+        select.innerHTML = '<option value="">-- Select a session --</option>';
+        sessions.forEach(session => {
+            const option = document.createElement('option');
+            option.value = session.session_key;
+            option.textContent = session.session_name;
+            select.appendChild(option);
+        });
+        select.disabled = false;
+        console.log('Loaded sessions:', sessions);
+    } catch (error) {
+        console.error('Error loading sessions:', error);
+    }
+});
+
+document.getElementById('session').addEventListener('change', async function() {
+    const session_key = this.value;
+    document.getElementById('session_key').value = session_key;
+    
+    if (!session_key) {
+        document.getElementById('driver1').disabled = true;
+        document.getElementById('driver2').disabled = true;
+        document.getElementById('driver1').innerHTML = '<option value="">-- Select driver 1 --</option>';
+        document.getElementById('driver2').innerHTML = '<option value="">-- Select driver 2 --</option>';
+        return;
+    }
+    try {
+        const response = await fetch(API_BASE + `drivers/${session_key}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const drivers = await response.json();
+        
+        const select1 = document.getElementById('driver1');
+        const select2 = document.getElementById('driver2');
+        
+        select1.innerHTML = '<option value="">-- Select driver 1 --</option>';
+        select2.innerHTML = '<option value="">-- Select driver 2 --</option>';
+        
+        drivers.forEach(driver => {
+            const label = `#${driver.driver_number} ${driver.first_name} ${driver.last_name}`;
+            const option1 = document.createElement('option');
+            option1.value = driver.driver_number;
+            option1.textContent = label;
+            select1.appendChild(option1);
+            
+            const option2 = document.createElement('option');
+            option2.value = driver.driver_number;
+            option2.textContent = label;
+            select2.appendChild(option2);
+        });
+        
+        select1.disabled = false;
+        select2.disabled = false;
+        console.log('Loaded drivers:', drivers);
+    } catch (error) {
+        console.error('Error loading drivers:', error);
+    }
+});
+
+loadYears();
+</script>
+{% endblock %}

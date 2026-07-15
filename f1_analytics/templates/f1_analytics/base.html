@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ApexLab - F1 Telemetry & Annotation Portal{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <nav class="bg-gray-800 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="{% url 'index' %}" class="text-2xl font-bold text-blue-400">ApexLab</a>
+            <div class="space-x-4">
+                <a href="{% url 'index' %}" class="hover:text-blue-400">Home</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'new_analysis' %}" class="hover:text-blue-400">New Analysis</a>
+                    <a href="/admin/logout/" class="hover:text-blue-400">Logout ({{ user.username }})</a>
+                {% else %}
+                    <a href="/admin/login/" class="hover:text-blue-400">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 border-t border-gray-700 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-400">
+            <p>ApexLab © 2026 - F1 Telemetry & Annotation Portal</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

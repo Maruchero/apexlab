@@ -1,0 +1,30 @@
+{% extends 'f1_analytics/base.html' %}
+
+{% block title %}{{ analysis.title }} - ApexLab{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold mb-2">{{ analysis.title }}</h1>
+    <p class="text-gray-400">Session: <code>{{ analysis.session_key }}</code></p>
+    <p class="text-gray-400">Drivers: #{{ analysis.driver_1 }} vs #{{ analysis.driver_2 }} - Lap {{ analysis.lap_number }}</p>
+    <p class="text-gray-500 text-sm">Created by: {{ analysis.creator.username }}</p>
+</div>
+
+<div id="chartsContainer" class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded">
+    <p class="text-gray-400">Telemetry charts coming in Phase 5...</p>
+</div>
+
+<div class="mb-8">
+    <h2 class="text-2xl font-bold mb-4">Timeline & Annotations</h2>
+    <div class="space-y-3">
+        {% for annotation in annotations %}
+        <div class="p-4 bg-gray-800 border border-gray-700 rounded">
+            <p class="text-sm text-gray-400 mb-1"><span class="font-semibold">{{ annotation.timestamp }}s</span></p>
+            <p class="text-gray-200">{{ annotation.note_text }}</p>
+        </div>
+        {% empty %}
+        <p class="text-gray-500">No annotations yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
