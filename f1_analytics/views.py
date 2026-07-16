@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from .models import SavedAnalysis
+from .openf1_client import fetch_drivers, fetch_session_details, fetch_meeting_details
 
 
 def index(request):
@@ -43,9 +44,48 @@ def analysis_detail(request, analysis_id):
     annotations = analysis.annotations.all().order_by('timestamp')
     general_comments = analysis.general_comments.all().order_by('-created_at')
     
+    # Resolve driver acronyms from OpenF1 API
+    driver_1_acronym = f"#{analysis.driver_1}"
+    driver_2_acronym = f"#{analysis.driver_2}"
+    try:
+        drivers = fetch_drivers(analysis.session_key)
+        for d in drivers:
+            if d.get('driver_number') == analysis.driver_1:
+                acronym = d.get('name_acronym')
+                if acronym:
+                    driver_1_acronym = acronym
+            if d.get('driver_number') == analysis.driver_2:
+                acronym = d.get('name_acronym')
+                if acronym:
+                    driver_2_acronym = acronym
+    except Exception:
+        pass
+
+    # Resolve session and meeting details from OpenF1 API
+    session_name = f"Session {analysis.session_key}"
+    meeting_name = "F1 Grand Prix"
+    circuit_name = "F1 Circuit"
+    try:
+        session_info = fetch_session_details(analysis.session_key)
+        if session_info:
+            session_name = session_info.get('session_name', f"Session {analysis.session_key}")
+            meeting_key = session_info.get('meeting_key')
+            if meeting_key:
+                meeting_info = fetch_meeting_details(meeting_key)
+                if meeting_info:
+                    meeting_name = meeting_info.get('meeting_name', 'F1 Grand Prix')
+                    circuit_name = meeting_info.get('circuit_short_name', 'F1 Circuit')
+    except Exception:
+        pass
+
     context = {
         'analysis': analysis,
         'annotations': annotations,
         'general_comments': general_comments,
+        'driver_1_acronym': driver_1_acronym,
+        'driver_2_acronym': driver_2_acronym,
+        'session_name': session_name,
+        'meeting_name': meeting_name,
+        'circuit_name': circuit_name,
     }
     return render(request, 'f1_analytics/analysis_detail.html', context)

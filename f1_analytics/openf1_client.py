@@ -48,6 +48,36 @@ def fetch_sessions(meeting_key: str) -> List[Dict]:
         logger.error(f"Error fetching sessions: {e}")
         return []
 
+def fetch_session_details(session_key: str) -> Dict:
+    """Fetch details for a specific session by key."""
+    try:
+        params = {'session_key': session_key}
+        response = requests.get(f"{BASE_URL}/sessions", params=params)
+        response.raise_for_status()
+        sessions = response.json()
+        if sessions:
+            logger.info(f"Fetched details for session {session_key}")
+            return sessions[0]
+        return {}
+    except requests.RequestException as e:
+        logger.error(f"Error fetching session details: {e}")
+        return {}
+
+def fetch_meeting_details(meeting_key: str) -> Dict:
+    """Fetch details for a specific meeting by key."""
+    try:
+        params = {'meeting_key': meeting_key}
+        response = requests.get(f"{BASE_URL}/meetings", params=params)
+        response.raise_for_status()
+        meetings = response.json()
+        if meetings:
+            logger.info(f"Fetched details for meeting {meeting_key}")
+            return meetings[0]
+        return {}
+    except requests.RequestException as e:
+        logger.error(f"Error fetching meeting details: {e}")
+        return {}
+
 def fetch_drivers(session_key: str) -> List[Dict]:
     """Fetch all drivers in a given session."""
     try:

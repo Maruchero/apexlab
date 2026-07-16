@@ -76,3 +76,40 @@ def get_telemetry(request, session_key: str, driver_1: int, driver_2: int, lap_n
             'data': driver2_data
         }
     }
+
+
+# --- Annotations schemas and endpoints ---
+from django.shortcuts import get_object_or_404
+from .models import SavedAnalysis, TelemetryAnnotation
+
+class AnnotationSchema(Schema):
+    analysis_id: int
+    timestamp: float
+    note_text: str
+
+class AnnotationOutSchema(Schema):
+    id: int
+    timestamp: float
+    note_text: str
+    created_by: str
+    created_at: str
+
+@api.post("/annotations", response=AnnotationOutSchema)
+def create_annotation(request, payload: AnnotationSchema):
+    """Create a new telemetry annotation linked to a timestamp."""
+    analysis = get_object_or_404(SavedAnalysis, id=payload.analysis_id)
+    # If the user is authenticated, associate with them; otherwise fallback to the analysis creator.
+    user = request.user if request.user.is_authenticated else analysis.creator
+    annotation = TelemetryAnnotation.objects.create(
+        analysis=analysis,
+        timestamp=payload.timestamp,
+        note_text=payload.note_text,
+        created_by=user
+    )
+    return AnnotationOutSchema(
+        id=annotation.id,
+        timestamp=annotation.timestamp,
+        note_text=annotation.note_text,
+        created_by=annotation.created_by.username,
+        created_at=annotation.created_at.isoformat()
+    )
