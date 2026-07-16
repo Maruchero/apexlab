@@ -47,6 +47,10 @@ def analysis_detail(request, analysis_id):
     # Resolve driver acronyms from OpenF1 API
     driver_1_acronym = f"#{analysis.driver_1}"
     driver_2_acronym = f"#{analysis.driver_2}"
+    driver_1_headshot = None
+    driver_1_color = None
+    driver_2_headshot = None
+    driver_2_color = None
     try:
         drivers = fetch_drivers(analysis.session_key)
         for d in drivers:
@@ -54,10 +58,14 @@ def analysis_detail(request, analysis_id):
                 acronym = d.get('name_acronym')
                 if acronym:
                     driver_1_acronym = acronym
+                driver_1_headshot = d.get('headshot_url')
+                driver_1_color = d.get('team_colour')
             if d.get('driver_number') == analysis.driver_2:
                 acronym = d.get('name_acronym')
                 if acronym:
                     driver_2_acronym = acronym
+                driver_2_headshot = d.get('headshot_url')
+                driver_2_color = d.get('team_colour')
     except Exception:
         pass
 
@@ -65,6 +73,7 @@ def analysis_detail(request, analysis_id):
     session_name = f"Session {analysis.session_key}"
     meeting_name = "F1 Grand Prix"
     circuit_name = "F1 Circuit"
+    country_flag = None
     try:
         session_info = fetch_session_details(analysis.session_key)
         if session_info:
@@ -75,6 +84,7 @@ def analysis_detail(request, analysis_id):
                 if meeting_info:
                     meeting_name = meeting_info.get('meeting_name', 'F1 Grand Prix')
                     circuit_name = meeting_info.get('circuit_short_name', 'F1 Circuit')
+                    country_flag = meeting_info.get('country_flag')
     except Exception:
         pass
 
@@ -84,9 +94,14 @@ def analysis_detail(request, analysis_id):
         'general_comments': general_comments,
         'driver_1_acronym': driver_1_acronym,
         'driver_2_acronym': driver_2_acronym,
+        'driver_1_headshot': driver_1_headshot,
+        'driver_1_color': driver_1_color,
+        'driver_2_headshot': driver_2_headshot,
+        'driver_2_color': driver_2_color,
         'session_name': session_name,
         'meeting_name': meeting_name,
         'circuit_name': circuit_name,
+        'country_flag': country_flag,
     }
     return render(request, 'f1_analytics/analysis_detail.html', context)
 

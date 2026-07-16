@@ -3,11 +3,61 @@
 {% block title %}{{ analysis.title }} - ApexLab{% endblock %}
 
 {% block content %}
-<div class="mb-8">
-    <h1 class="text-3xl font-bold mb-2">{{ analysis.title }}</h1>
-    <p class="text-gray-400"><span class="font-semibold text-white">{{ meeting_name }}</span> ({{ circuit_name }}) &mdash; {{ session_name }} (ID: <code>{{ analysis.session_key }}</code>)</p>
-    <p class="text-gray-400">Drivers: {{ driver_1_acronym }} vs {{ driver_2_acronym }} - Lap {{ analysis.lap_number }}</p>
-    <p class="text-gray-500 text-sm">Created by: {{ analysis.creator.username }}</p>
+<div class="mb-10">
+    <h1 class="text-3xl font-bold mb-6 text-white">{{ analysis.title }}</h1>
+    
+    <div class="flex flex-wrap items-center justify-between gap-6 bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg">
+        
+        <!-- Meeting Info -->
+        <div class="flex flex-col items-start flex-1 min-w-[250px]">
+            <div class="flex items-center space-x-4 mb-3">
+                {% if country_flag %}
+                <img src="{{ country_flag }}" class="w-12 h-8 object-cover rounded shadow-md border border-gray-600 shrink-0" alt="Flag">
+                {% else %}
+                <div class="w-12 h-8 bg-gray-700 rounded shadow-md border border-gray-600 shrink-0"></div>
+                {% endif %}
+                <h2 class="text-2xl font-extrabold text-white leading-tight tracking-tight">{{ meeting_name }}</h2>
+            </div>
+            <p class="text-gray-300 font-medium">{{ circuit_name }} <span class="text-gray-500 mx-2">&bull;</span> {{ session_name }}</p>
+            <p class="text-gray-500 text-xs mt-2 uppercase tracking-wider font-semibold">Created by {{ analysis.creator.username }}</p>
+        </div>
+
+        <!-- Driver Matchup -->
+        <div class="flex items-center space-x-8 shrink-0 bg-gray-900/80 p-5 rounded-xl border border-gray-700 shadow-inner">
+            <!-- Driver 1 -->
+            <div class="flex flex-col items-center">
+                <div class="relative mb-3">
+                    {% if driver_1_headshot %}
+                    <img src="{{ driver_1_headshot }}" class="w-20 h-20 rounded-full object-cover bg-gray-100 border-[3px]" style="border-color: #{{ driver_1_color|default:'9CA3AF' }}" alt="{{ driver_1_acronym }}">
+                    {% else %}
+                    <div class="w-20 h-20 rounded-full bg-gray-700 border-[3px] flex items-center justify-center font-bold text-gray-400 text-2xl" style="border-color: #{{ driver_1_color|default:'9CA3AF' }}">{{ driver_1_acronym }}</div>
+                    {% endif %}
+                    <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full border-[3px] border-gray-900 shadow-sm" style="background-color: #{{ driver_1_color|default:'9CA3AF' }}"></span>
+                </div>
+                <span class="font-black text-xl text-white tracking-wide">{{ driver_1_acronym }}</span>
+            </div>
+            
+            <!-- VS & Lap -->
+            <div class="flex flex-col items-center justify-center px-2">
+                <span class="text-2xl font-black text-gray-600 italic">VS</span>
+                <span class="text-sm font-bold text-blue-400 bg-blue-400/10 px-3 py-1 rounded-full mt-3 border border-blue-400/20">Lap {{ analysis.lap_number }}</span>
+            </div>
+
+            <!-- Driver 2 -->
+            <div class="flex flex-col items-center">
+                <div class="relative mb-3">
+                    {% if driver_2_headshot %}
+                    <img src="{{ driver_2_headshot }}" class="w-20 h-20 rounded-full object-cover bg-gray-100 border-[3px]" style="border-color: #{{ driver_2_color|default:'9CA3AF' }}" alt="{{ driver_2_acronym }}">
+                    {% else %}
+                    <div class="w-20 h-20 rounded-full bg-gray-700 border-[3px] flex items-center justify-center font-bold text-gray-400 text-2xl" style="border-color: #{{ driver_2_color|default:'9CA3AF' }}">{{ driver_2_acronym }}</div>
+                    {% endif %}
+                    <span class="absolute -bottom-1 -left-1 w-6 h-6 rounded-full border-[3px] border-gray-900 shadow-sm" style="background-color: #{{ driver_2_color|default:'9CA3AF' }}"></span>
+                </div>
+                <span class="font-black text-xl text-white tracking-wide">{{ driver_2_acronym }}</span>
+            </div>
+        </div>
+        
+    </div>
 </div>
 
 <!-- Active Annotation Banner -->
