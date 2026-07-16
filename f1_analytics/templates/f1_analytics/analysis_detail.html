@@ -10,7 +10,7 @@
     <p class="text-gray-500 text-sm">Created by: {{ analysis.creator.username }}</p>
 </div>
 
-<div id="chartsContainer" class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded" style="height: 800px;">
+<div id="chartsContainer" class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded" style="height: 800px; overflow: hidden; box-sizing: border-box;">
     <p class="text-gray-400">Loading telemetry data...</p>
 </div>
 
@@ -46,122 +46,119 @@ document.addEventListener('DOMContentLoaded', async function() {
         
         const driver1Data = telemetry.driver_1.data;
         const driver2Data = telemetry.driver_2.data;
+
+        // Convert absolute timestamps to elapsed seconds from each driver's lap start
+        function toElapsed(dates, t0) {
+            return dates.map(d => {
+                if (!d) return null;
+                return (new Date(d).getTime() - t0) / 1000;
+            });
+        }
+
+        // Each driver's first data point becomes t=0
+        const d1Dates = driver1Data.date || [];
+        const d2Dates = driver2Data.date || [];
+        const d1T0 = d1Dates.length ? new Date(d1Dates[0]).getTime() : 0;
+        const d2T0 = d2Dates.length ? new Date(d2Dates[0]).getTime() : 0;
+        const d1Elapsed = toElapsed(d1Dates, d1T0);
+        const d2Elapsed = toElapsed(d2Dates, d2T0);
         
-        // Create traces for Speed subplot
+        // --- Speed subplot (top) ---
         const speedTrace1 = {
-            x: driver1Data.time,
+            x: d1Elapsed,
             y: driver1Data.speed,
             name: `Driver #${driver1}`,
             mode: 'lines',
             line: { color: '#EF4444', width: 2 },
+            hovertemplate: '%{y} km/h<extra>Driver #' + driver1 + '</extra>',
             yaxis: 'y1'
         };
         
         const speedTrace2 = {
-            x: driver2Data.time,
+            x: d2Elapsed,
             y: driver2Data.speed,
             name: `Driver #${driver2}`,
             mode: 'lines',
             line: { color: '#3B82F6', width: 2 },
+            hovertemplate: '%{y} km/h<extra>Driver #' + driver2 + '</extra>',
             yaxis: 'y1'
         };
         
-        // Create traces for Throttle & Brake subplot
+        // --- Throttle subplot (middle) ---
         const throttleTrace1 = {
-            x: driver1Data.time,
+            x: d1Elapsed,
             y: driver1Data.throttle,
             name: `Driver #${driver1} - Throttle`,
             mode: 'lines',
             line: { color: '#EF4444', width: 2 },
+            hovertemplate: '%{y}%<extra>Driver #' + driver1 + ' Throttle</extra>',
             yaxis: 'y2'
         };
         
         const throttleTrace2 = {
-            x: driver2Data.time,
+            x: d2Elapsed,
             y: driver2Data.throttle,
             name: `Driver #${driver2} - Throttle`,
             mode: 'lines',
             line: { color: '#3B82F6', width: 2 },
+            hovertemplate: '%{y}%<extra>Driver #' + driver2 + ' Throttle</extra>',
             yaxis: 'y2'
         };
         
+        // --- Brake subplot (bottom) ---
         const brakeTrace1 = {
-            x: driver1Data.time,
+            x: d1Elapsed,
             y: driver1Data.brake,
             name: `Driver #${driver1} - Brake`,
             mode: 'lines',
-            line: { color: '#EF4444', width: 2, dash: 'dash' },
-            yaxis: 'y2'
+            line: { color: '#EF4444', width: 2 },
+            hovertemplate: '%{y}%<extra>Driver #' + driver1 + ' Brake</extra>',
+            yaxis: 'y3'
         };
         
         const brakeTrace2 = {
-            x: driver2Data.time,
+            x: d2Elapsed,
             y: driver2Data.brake,
             name: `Driver #${driver2} - Brake`,
             mode: 'lines',
-            line: { color: '#3B82F6', width: 2, dash: 'dash' },
-            yaxis: 'y2'
-        };
-        
-        // Create traces for Gear & RPM subplot
-        const gearTrace1 = {
-            x: driver1Data.time,
-            y: driver1Data.gear,
-            name: `Driver #${driver1} - Gear`,
-            mode: 'lines',
-            line: { color: '#EF4444', width: 2 },
-            yaxis: 'y3'
-        };
-        
-        const gearTrace2 = {
-            x: driver2Data.time,
-            y: driver2Data.gear,
-            name: `Driver #${driver2} - Gear`,
-            mode: 'lines',
             line: { color: '#3B82F6', width: 2 },
+            hovertemplate: '%{y}%<extra>Driver #' + driver2 + ' Brake</extra>',
             yaxis: 'y3'
-        };
-        
-        const rpmTrace1 = {
-            x: driver1Data.time,
-            y: driver1Data.rpm,
-            name: `Driver #${driver1} - RPM`,
-            mode: 'lines',
-            line: { color: '#EF4444', width: 2, dash: 'dash' },
-            yaxis: 'y4'
-        };
-        
-        const rpmTrace2 = {
-            x: driver2Data.time,
-            y: driver2Data.rpm,
-            name: `Driver #${driver2} - RPM`,
-            mode: 'lines',
-            line: { color: '#3B82F6', width: 2, dash: 'dash' },
-            yaxis: 'y4'
         };
         
         const data = [
             speedTrace1, speedTrace2,
-            throttleTrace1, throttleTrace2, brakeTrace1, brakeTrace2,
-            gearTrace1, gearTrace2, rpmTrace1, rpmTrace2
+            throttleTrace1, throttleTrace2,
+            brakeTrace1, brakeTrace2
         ];
         
         const layout = {
             title: 'F1 Telemetry Comparison',
             height: 800,
+            showlegend: false,
             hovermode: 'x unified',
             template: 'plotly_dark',
             xaxis: { title: 'Time (s)', domain: [0, 1] },
-            yaxis: { title: 'Speed (km/h)', domain: [0.65, 1] },
-            yaxis2: { title: 'Throttle (%) & Brake', domain: [0.35, 0.62], anchor: 'x' },
-            yaxis3: { title: 'Gear', domain: [0.05, 0.32], anchor: 'x' },
-            yaxis4: { title: 'RPM', overlaying: 'y3', side: 'right' },
-            plot_bgcolor: '#1F2937',
-            paper_bgcolor: '#111827',
+            yaxis:  {
+                title: { text: 'Speed (km/h)', font: { color: '#F3F4F6', size: 13 }, standoff: 10 },
+                domain: [0.68, 1]
+            },
+            yaxis2: {
+                title: { text: 'Throttle (%)', font: { color: '#F3F4F6', size: 13 }, standoff: 10 },
+                domain: [0.36, 0.64], anchor: 'x'
+            },
+            yaxis3: {
+                title: { text: 'Brake (%)', font: { color: '#F3F4F6', size: 13 }, standoff: 10 },
+                domain: [0.0, 0.32], anchor: 'x'
+            },
+            margin: { t: 20, l: 60, r: 30, b: 40 },
+            plot_bgcolor: '#111827',
+            paper_bgcolor: '#1F2937',
             font: { color: '#F3F4F6' }
         };
         
-        Plotly.newPlot('chartsContainer', data, layout, { responsive: true });
+        container.innerHTML = '';
+        Plotly.newPlot('chartsContainer', data, layout, { responsive: true, displayModeBar: false });
     } catch (error) {
         console.error('Error fetching telemetry:', error);
         container.innerHTML = '<p class="text-red-500">Error loading telemetry data. Please try again.</p>';

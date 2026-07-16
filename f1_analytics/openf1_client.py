@@ -109,22 +109,23 @@ def fetch_telemetry(session_key: str, driver_number: int, lap_number: int) -> Di
 
         car_data = []
         if date_start:
-            car_data_params = {
-                'session_key': session_key,
-                'driver_number': driver_number,
-                'date>': date_start,
-            }
+            # Build URL manually because requests encodes >= / <= in
+            # param keys, but the OpenF1 API needs them as literals.
+            url = (
+                f"{BASE_URL}/car_data"
+                f"?session_key={session_key}"
+                f"&driver_number={driver_number}"
+                f"&date>={date_start}"
+            )
             # If we know the lap duration, compute an upper bound so we
             # don't pull data from subsequent laps.
             if lap_duration is not None:
                 from datetime import datetime, timedelta, timezone
                 dt_start = datetime.fromisoformat(date_start)
                 dt_end = dt_start + timedelta(seconds=lap_duration)
-                car_data_params['date<'] = dt_end.isoformat()
+                url += f"&date<={dt_end.isoformat()}"
 
-            car_data_response = requests.get(
-                f"{BASE_URL}/car_data", params=car_data_params
-            )
+            car_data_response = requests.get(url)
             car_data_response.raise_for_status()
             car_data = car_data_response.json()
 
