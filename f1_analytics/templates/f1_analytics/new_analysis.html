@@ -18,49 +18,69 @@
                required>
     </div>
 
+    <!-- Custom Select: Year -->
     <div class="mb-6">
-        <label for="year" class="block text-sm font-semibold mb-2">Year</label>
-        <select id="year" name="year" 
-                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
-                required>
-            <option value="">-- Select a year --</option>
-        </select>
+        <label class="block text-sm font-semibold mb-2">Year</label>
+        <div class="relative custom-select-wrapper" id="year-wrapper">
+            <input type="hidden" id="year" name="year" required>
+            <button type="button" id="year-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between transition-colors">
+                <span id="year-selected-text" class="flex items-center space-x-2">-- Select a year --</span>
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="year-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
+        </div>
     </div>
 
+    <!-- Custom Select: Meeting -->
     <div class="mb-6">
-        <label for="meeting" class="block text-sm font-semibold mb-2">Meeting (Race)</label>
-        <select id="meeting" name="meeting" 
-                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
-                required disabled>
-            <option value="">-- Select a meeting --</option>
-        </select>
+        <label class="block text-sm font-semibold mb-2">Meeting (Race)</label>
+        <div class="relative custom-select-wrapper" id="meeting-wrapper">
+            <input type="hidden" id="meeting" name="meeting" required>
+            <button type="button" id="meeting-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
+                <span id="meeting-selected-text" class="flex items-center space-x-2">-- Select a meeting --</span>
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="meeting-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
+        </div>
     </div>
 
+    <!-- Custom Select: Session -->
     <div class="mb-6">
-        <label for="session" class="block text-sm font-semibold mb-2">Session</label>
-        <select id="session" name="session" 
-                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
-                required disabled>
-            <option value="">-- Select a session --</option>
-        </select>
+        <label class="block text-sm font-semibold mb-2">Session</label>
+        <div class="relative custom-select-wrapper" id="session-wrapper">
+            <input type="hidden" id="session" name="session" required>
+            <button type="button" id="session-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
+                <span id="session-selected-text" class="flex items-center space-x-2">-- Select a session --</span>
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="session-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
+        </div>
     </div>
 
+    <!-- Custom Select: Driver 1 -->
     <div class="mb-6">
-        <label for="driver1" class="block text-sm font-semibold mb-2">Driver 1</label>
-        <select id="driver1" name="driver_1" 
-                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
-                required disabled>
-            <option value="">-- Select driver 1 --</option>
-        </select>
+        <label class="block text-sm font-semibold mb-2">Driver 1</label>
+        <div class="relative custom-select-wrapper" id="driver1-wrapper">
+            <input type="hidden" id="driver1" name="driver_1" required>
+            <button type="button" id="driver1-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
+                <span id="driver1-selected-text" class="flex items-center space-x-2">-- Select driver 1 --</span>
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="driver1-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
+        </div>
     </div>
 
+    <!-- Custom Select: Driver 2 -->
     <div class="mb-6">
-        <label for="driver2" class="block text-sm font-semibold mb-2">Driver 2</label>
-        <select id="driver2" name="driver_2" 
-                class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
-                required disabled>
-            <option value="">-- Select driver 2 --</option>
-        </select>
+        <label class="block text-sm font-semibold mb-2">Driver 2</label>
+        <div class="relative custom-select-wrapper" id="driver2-wrapper">
+            <input type="hidden" id="driver2" name="driver_2" required>
+            <button type="button" id="driver2-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
+                <span id="driver2-selected-text" class="flex items-center space-x-2">-- Select driver 2 --</span>
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="driver2-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
+        </div>
     </div>
 
     <div class="mb-6">
@@ -72,7 +92,7 @@
 
     <input type="hidden" id="session_key" name="session_key" required>
 
-    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded">
+    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded transition-colors">
         Load Analysis
     </button>
 </form>
@@ -89,50 +109,128 @@ titleInput.addEventListener('input', () => {
     titleManuallyEdited = true;
 });
 
+// Custom Dropdown UI Framework
+function populateCustomDropdown(id, items, renderOptionFn, onSelect) {
+    const btn = document.getElementById(`${id}-btn`);
+    const optionsContainer = document.getElementById(`${id}-options`);
+    const hiddenInput = document.getElementById(id);
+    const selectedText = document.getElementById(`${id}-selected-text`);
+    const wrapper = document.getElementById(`${id}-wrapper`);
+
+    // Reset container
+    optionsContainer.innerHTML = '';
+    
+    if (items.length === 0) {
+        btn.disabled = true;
+        btn.classList.add('cursor-not-allowed', 'opacity-50');
+        return;
+    }
+    
+    btn.disabled = false;
+    btn.classList.remove('cursor-not-allowed', 'opacity-50');
+
+    // Make sure old click listeners on button don't stack up
+    btn.onclick = (e) => {
+        e.preventDefault();
+        // Close all other dropdowns
+        document.querySelectorAll('.custom-select-wrapper .absolute').forEach(el => {
+            if (el !== optionsContainer) el.classList.add('hidden');
+        });
+        optionsContainer.classList.toggle('hidden');
+    };
+
+    items.forEach(item => {
+        const optionEl = document.createElement('div');
+        optionEl.className = 'px-4 py-2 hover:bg-gray-800 cursor-pointer flex items-center space-x-3 text-gray-200 transition-colors border-b border-gray-800 last:border-0';
+        optionEl.innerHTML = renderOptionFn(item);
+        
+        optionEl.addEventListener('click', () => {
+            hiddenInput.value = item.value;
+            // Dataset properties for auto-title access
+            if (item.raw) {
+                hiddenInput.dataset.raw = JSON.stringify(item.raw);
+            }
+            selectedText.innerHTML = renderOptionFn(item);
+            optionsContainer.classList.add('hidden');
+            
+            // Dispatch change event on the hidden input to trigger cascades
+            hiddenInput.dispatchEvent(new Event('change'));
+            
+            if (onSelect) onSelect(item);
+        });
+        optionsContainer.appendChild(optionEl);
+    });
+}
+
+// Close dropdowns on outside click
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.custom-select-wrapper')) {
+        document.querySelectorAll('.custom-select-wrapper .absolute').forEach(el => {
+            el.classList.add('hidden');
+        });
+    }
+});
+
+function resetDropdown(id, defaultText) {
+    const btn = document.getElementById(`${id}-btn`);
+    const selectedText = document.getElementById(`${id}-selected-text`);
+    const optionsContainer = document.getElementById(`${id}-options`);
+    const hiddenInput = document.getElementById(id);
+    
+    if (btn) {
+        btn.disabled = true;
+        btn.classList.add('cursor-not-allowed', 'opacity-50');
+        selectedText.textContent = `-- ${defaultText} --`;
+        optionsContainer.innerHTML = '';
+        hiddenInput.value = '';
+        hiddenInput.removeAttribute('data-raw');
+    }
+}
+
 function generateAutoTitle() {
     if (titleManuallyEdited) return;
 
-    const meetingSelect = document.getElementById('meeting');
-    const sessionSelect = document.getElementById('session');
-    const d1Select = document.getElementById('driver1');
-    const d2Select = document.getElementById('driver2');
+    const meetingInput = document.getElementById('meeting');
+    const sessionInput = document.getElementById('session');
+    const d1Input = document.getElementById('driver1');
+    const d2Input = document.getElementById('driver2');
     const lapInput = document.getElementById('lap');
 
-    if (meetingSelect.value && sessionSelect.value && d1Select.value && d2Select.value && lapInput.value) {
-        const meetingText = meetingSelect.options[meetingSelect.selectedIndex].text.split('(')[0].trim();
-        const sessionText = sessionSelect.options[sessionSelect.selectedIndex].text;
-        
-        let d1Acr = `Driver ${d1Select.value}`;
-        let d2Acr = `Driver ${d2Select.value}`;
-        try { d1Acr = d1Select.options[d1Select.selectedIndex].text.split(' ')[2]; } catch(e){}
-        try { d2Acr = d2Select.options[d2Select.selectedIndex].text.split(' ')[2]; } catch(e){}
+    if (meetingInput.value && sessionInput.value && d1Input.value && d2Input.value && lapInput.value) {
+        try {
+            const meetingRaw = JSON.parse(meetingInput.dataset.raw);
+            const sessionRaw = JSON.parse(sessionInput.dataset.raw);
+            const d1Raw = JSON.parse(d1Input.dataset.raw);
+            const d2Raw = JSON.parse(d2Input.dataset.raw);
 
-        titleInput.value = `${d1Acr} vs ${d2Acr} - ${meetingText} ${sessionText} - Lap ${lapInput.value}`;
+            const meetingText = meetingRaw.meeting_name;
+            const sessionText = sessionRaw.session_name;
+            const d1Acr = d1Raw.name_acronym || `#${d1Raw.driver_number}`;
+            const d2Acr = d2Raw.name_acronym || `#${d2Raw.driver_number}`;
+
+            titleInput.value = `${d1Acr} vs ${d2Acr} - ${meetingText} ${sessionText} - Lap ${lapInput.value}`;
+        } catch(e) {
+            console.error("Auto title generation failed:", e);
+        }
     }
 }
 
 document.getElementById('lap').addEventListener('input', generateAutoTitle);
 
-function resetDropdown(id, defaultText) {
-    const el = document.getElementById(id);
-    el.disabled = true;
-    el.innerHTML = `<option value="">-- ${defaultText} --</option>`;
-}
+// -- Fetch and Populate Logic --
 
 async function loadYears() {
     try {
         const response = await fetch(API_BASE + 'years');
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const years = await response.json();
-        const select = document.getElementById('year');
-        select.innerHTML = '<option value="">-- Select a year --</option>';
-        years.forEach(year => {
-            const option = document.createElement('option');
-            option.value = year;
-            option.textContent = year;
-            select.appendChild(option);
-        });
-        console.log('Loaded years:', years);
+        
+        const items = years.map(year => ({
+            value: year,
+            raw: { year: year }
+        }));
+        
+        populateCustomDropdown('year', items, (item) => `<span>${item.value}</span>`);
     } catch (error) {
         console.error('Error loading years:', error);
     }
@@ -153,16 +251,21 @@ document.getElementById('year').addEventListener('change', async function() {
         const response = await fetch(API_BASE + `meetings/${year}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const meetings = await response.json();
-        const select = document.getElementById('meeting');
-        select.innerHTML = '<option value="">-- Select a meeting --</option>';
-        meetings.forEach(meeting => {
-            const option = document.createElement('option');
-            option.value = meeting.meeting_key;
-            option.textContent = `${meeting.meeting_name} (${meeting.circuit_short_name})`;
-            select.appendChild(option);
+        
+        const items = meetings.map(m => ({
+            value: m.meeting_key,
+            raw: m
+        }));
+
+        populateCustomDropdown('meeting', items, (item) => {
+            const flagHtml = item.raw.country_flag 
+                ? `<img src="${item.raw.country_flag}" class="w-6 h-4 object-cover rounded border border-gray-700 flex-shrink-0" alt="Flag">` 
+                : `<div class="w-6 h-4 bg-gray-700 rounded"></div>`;
+            return `
+                ${flagHtml}
+                <span class="truncate">${item.raw.meeting_name} <span class="text-gray-400 text-sm">(${item.raw.circuit_short_name})</span></span>
+            `;
         });
-        select.disabled = false;
-        console.log('Loaded meetings:', meetings);
     } catch (error) {
         console.error('Error loading meetings:', error);
     }
@@ -182,16 +285,13 @@ document.getElementById('meeting').addEventListener('change', async function() {
         const response = await fetch(API_BASE + `sessions/${meeting_key}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const sessions = await response.json();
-        const select = document.getElementById('session');
-        select.innerHTML = '<option value="">-- Select a session --</option>';
-        sessions.forEach(session => {
-            const option = document.createElement('option');
-            option.value = session.session_key;
-            option.textContent = session.session_name;
-            select.appendChild(option);
-        });
-        select.disabled = false;
-        console.log('Loaded sessions:', sessions);
+        
+        const items = sessions.map(s => ({
+            value: s.session_key,
+            raw: s
+        }));
+        
+        populateCustomDropdown('session', items, (item) => `<span>${item.raw.session_name}</span>`);
     } catch (error) {
         console.error('Error loading sessions:', error);
     }
@@ -212,36 +312,37 @@ document.getElementById('session').addEventListener('change', async function() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const drivers = await response.json();
         
-        const select1 = document.getElementById('driver1');
-        const select2 = document.getElementById('driver2');
+        const items = drivers.map(d => ({
+            value: d.driver_number,
+            raw: d
+        }));
         
-        select1.innerHTML = '<option value="">-- Select driver 1 --</option>';
-        select2.innerHTML = '<option value="">-- Select driver 2 --</option>';
-        
-        drivers.forEach(driver => {
-            const label = `#${driver.driver_number} ${driver.first_name} ${driver.last_name}`;
-            const option1 = document.createElement('option');
-            option1.value = driver.driver_number;
-            option1.textContent = label;
-            select1.appendChild(option1);
+        const renderDriver = (item) => {
+            const headshotHtml = item.raw.headshot_url 
+                ? `<img src="${item.raw.headshot_url}" class="w-8 h-8 rounded-full object-cover border-2 border-gray-700 bg-gray-100 flex-shrink-0">`
+                : `<div class="w-8 h-8 rounded-full bg-gray-700 flex flex-shrink-0 items-center justify-center text-xs font-bold text-gray-400">#${item.raw.driver_number}</div>`;
             
-            const option2 = document.createElement('option');
-            option2.value = driver.driver_number;
-            option2.textContent = label;
-            select2.appendChild(option2);
-        });
-        
-        select1.disabled = false;
-        select2.disabled = false;
-        console.log('Loaded drivers:', drivers);
+            const colorHex = item.raw.team_colour ? `#${item.raw.team_colour}` : '#9CA3AF';
+            
+            return `
+                ${headshotHtml}
+                <div class="flex items-center space-x-2 truncate">
+                    <span class="w-3 h-3 rounded-full flex-shrink-0 border border-gray-600" style="background-color: ${colorHex}"></span>
+                    <span class="font-bold w-8 flex-shrink-0">#${item.raw.driver_number}</span>
+                    <span class="truncate">${item.raw.first_name} ${item.raw.last_name}</span>
+                </div>
+            `;
+        };
+
+        populateCustomDropdown('driver1', items, renderDriver, generateAutoTitle);
+        populateCustomDropdown('driver2', items, renderDriver, generateAutoTitle);
+
     } catch (error) {
         console.error('Error loading drivers:', error);
     }
 });
 
-document.getElementById('driver1').addEventListener('change', generateAutoTitle);
-document.getElementById('driver2').addEventListener('change', generateAutoTitle);
-
+// Init
 loadYears();
 </script>
 {% endblock %}

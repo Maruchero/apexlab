@@ -15,6 +15,8 @@ class MeetingSchema(Schema):
     meeting_name: str
     circuit_short_name: str
     year: int
+    country_flag: str = None
+    circuit_image: str = None
 
 class SessionSchema(Schema):
     session_key: str
@@ -26,6 +28,9 @@ class DriverSchema(Schema):
     first_name: str
     last_name: str
     team_name: str
+    name_acronym: str = None
+    headshot_url: str = None
+    team_colour: str = None
 
 @api.get("/years", response=List[int])
 def get_years(request):
@@ -38,7 +43,9 @@ def get_meetings(request, year: int):
         meeting_key=str(m.get('meeting_key')),
         meeting_name=m.get('meeting_name'),
         circuit_short_name=m.get('circuit_short_name', 'TBA'),
-        year=m.get('year')
+        year=m.get('year'),
+        country_flag=m.get('country_flag'),
+        circuit_image=m.get('circuit_image')
     ) for m in meetings]
 
 @api.get("/sessions/{str:meeting_key}", response=List[SessionSchema])
@@ -57,7 +64,10 @@ def get_drivers(request, session_key: str):
         driver_number=d.get('driver_number'),
         first_name=d.get('first_name', 'Unknown'),
         last_name=d.get('last_name', 'Unknown'),
-        team_name=d.get('team_name', 'TBA')
+        team_name=d.get('team_name', 'TBA'),
+        name_acronym=d.get('name_acronym'),
+        headshot_url=d.get('headshot_url'),
+        team_colour=d.get('team_colour')
     ) for d in drivers]
 
 @api.get("/telemetry/{str:session_key}/{int:driver_1}/{int:driver_2}/{int:lap_number}", response=Dict[str, Any])
