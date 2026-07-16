@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
     <script src="https://cdn.plot.ly/plotly-3.7.0.min.js" charset="utf-8"></script>
     {% block extra_css %}{% endblock %}
 </head>
+
 <body class="bg-gray-900 text-gray-100">
     <nav class="bg-gray-800 border-b border-gray-700">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
@@ -17,11 +19,11 @@
             <div class="space-x-4">
                 <a href="{% url 'index' %}" class="hover:text-blue-400">Home</a>
                 {% if user.is_authenticated %}
-                    <a href="{% url 'new_analysis' %}" class="hover:text-blue-400">New Analysis</a>
-                    <a href="{% url 'logout' %}" class="hover:text-blue-400">Logout ({{ user.username }})</a>
+                <a href="{% url 'new_analysis' %}" class="hover:text-blue-400">New Analysis</a>
+                <a href="{% url 'logout' %}" class="hover:text-blue-400">Logout ({{ user.username }})</a>
                 {% else %}
-                    <a href="{% url 'login' %}" class="hover:text-blue-400">Login</a>
-                    <a href="{% url 'register' %}" class="hover:text-blue-400">Register</a>
+                <a href="{% url 'login' %}" class="hover:text-blue-400">Login</a>
+                <a href="{% url 'register' %}" class="hover:text-blue-400">Register</a>
                 {% endif %}
             </div>
         </div>
@@ -39,4 +41,5 @@
 
     {% block extra_js %}{% endblock %}
 </body>
+
 </html>

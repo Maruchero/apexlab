@@ -1,103 +1,134 @@
 {% extends 'f1_analytics/base.html' %}
-
-{% block title %}{{ analysis.title }} - ApexLab{% endblock %}
+{% load static %}{% block title %}{{ analysis.title }} - ApexLab{% endblock %}
 
 {% block content %}
 <div class="mb-10">
     <h1 class="text-3xl font-bold mb-6 text-white">{{ analysis.title }}</h1>
-    
-    <div class="flex flex-wrap items-center justify-between gap-6 bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg">
-        
+
+    <div
+        class="flex flex-wrap items-center justify-between gap-6 bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg">
+
         <!-- Meeting Info -->
         <div class="flex flex-col items-start flex-1 min-w-[250px]">
             <div class="flex items-center space-x-4 mb-3">
                 {% if country_flag %}
-                <img src="{{ country_flag }}" class="w-12 h-8 object-cover rounded shadow-md border border-gray-600 shrink-0" alt="Flag">
+                <img src="{{ country_flag }}"
+                    class="w-12 h-8 object-cover rounded shadow-md border border-gray-600 shrink-0" alt="Flag">
                 {% else %}
                 <div class="w-12 h-8 bg-gray-700 rounded shadow-md border border-gray-600 shrink-0"></div>
                 {% endif %}
                 <h2 class="text-2xl font-extrabold text-white leading-tight tracking-tight">{{ meeting_name }}</h2>
             </div>
-            <p class="text-gray-300 font-medium">{{ circuit_name }} <span class="text-gray-500 mx-2">&bull;</span> {{ session_name }}</p>
-            <p class="text-gray-500 text-xs mt-2 uppercase tracking-wider font-semibold">Created by {{ analysis.creator.username }}</p>
+            <p class="text-gray-300 font-medium">{{ circuit_name }} <span class="text-gray-500 mx-2">&bull;</span>
+                {{ session_name }}</p>
+            <p class="text-gray-500 text-xs mt-2 uppercase tracking-wider font-semibold">
+                Created by {{ analysis.creator.username }}</p>
         </div>
 
         <!-- Driver Matchup -->
-        <div class="flex items-center space-x-8 shrink-0 bg-gray-900/80 p-5 rounded-xl border border-gray-700 shadow-inner">
+        <div
+            class="flex items-center space-x-8 shrink-0 bg-gray-900/80 p-5 rounded-xl border border-gray-700 shadow-inner">
             <!-- Driver 1 -->
             <div class="flex flex-col items-center">
                 <div class="relative mb-3">
                     {% if driver_1_headshot %}
-                    <img src="{{ driver_1_headshot }}" class="w-20 h-20 rounded-full object-cover bg-gray-100 border-[3px]" style="border-color: #{{ driver_1_color|default:'9CA3AF' }}" alt="{{ driver_1_acronym }}">
+                    <img src="{{ driver_1_headshot }}"
+                        class="w-20 h-20 rounded-full object-cover bg-gray-100 border-[3px]"
+                        style="border-color: #{{ driver_1_color|default:'9CA3AF' }}" alt="{{ driver_1_acronym }}">
                     {% else %}
-                    <div class="w-20 h-20 rounded-full bg-gray-700 border-[3px] flex items-center justify-center font-bold text-gray-400 text-2xl" style="border-color: #{{ driver_1_color|default:'9CA3AF' }}">{{ driver_1_acronym }}</div>
+                    <div class="w-20 h-20 rounded-full bg-gray-700 border-[3px] flex items-center justify-center font-bold text-gray-400 text-2xl"
+                        style="border-color: #{{ driver_1_color|default:'9CA3AF' }}">{{ driver_1_acronym }}</div>
                     {% endif %}
-                    <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full border-[3px] border-gray-900 shadow-sm" style="background-color: #{{ driver_1_color|default:'9CA3AF' }}"></span>
+                    <span
+                        class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full border-[3px] border-gray-900 shadow-sm"
+                        style="background-color: #{{ driver_1_color|default:'9CA3AF' }}"></span>
                 </div>
                 <span class="font-black text-xl text-white tracking-wide">{{ driver_1_acronym }}</span>
             </div>
-            
+
             <!-- VS & Lap -->
             <div class="flex flex-col items-center justify-center px-2">
                 <span class="text-2xl font-black text-gray-600 italic">VS</span>
-                <span class="text-sm font-bold text-blue-400 bg-blue-400/10 px-3 py-1 rounded-full mt-3 border border-blue-400/20 text-center whitespace-nowrap">L{{ analysis.lap_number_1 }} vs L{{ analysis.lap_number_2 }}</span>
+                <span
+                    class="text-sm font-bold text-blue-400 bg-blue-400/10 px-3 py-1 rounded-full mt-3 border border-blue-400/20 text-center whitespace-nowrap">
+                    L{{ analysis.lap_number_1 }} vs L{{ analysis.lap_number_2 }}</span>
             </div>
 
             <!-- Driver 2 -->
             <div class="flex flex-col items-center">
                 <div class="relative mb-3">
                     {% if driver_2_headshot %}
-                    <img src="{{ driver_2_headshot }}" class="w-20 h-20 rounded-full object-cover bg-gray-100 border-[3px]" style="border-color: #{{ driver_2_color|default:'9CA3AF' }}" alt="{{ driver_2_acronym }}">
+                    <img src="{{ driver_2_headshot }}"
+                        class="w-20 h-20 rounded-full object-cover bg-gray-100 border-[3px]"
+                        style="border-color: #{{ driver_2_color|default:'9CA3AF' }}" alt="{{ driver_2_acronym }}">
                     {% else %}
-                    <div class="w-20 h-20 rounded-full bg-gray-700 border-[3px] flex items-center justify-center font-bold text-gray-400 text-2xl" style="border-color: #{{ driver_2_color|default:'9CA3AF' }}">{{ driver_2_acronym }}</div>
+                    <div class="w-20 h-20 rounded-full bg-gray-700 border-[3px] flex items-center justify-center font-bold text-gray-400 text-2xl"
+                        style="border-color: #{{ driver_2_color|default:'9CA3AF' }}">{{ driver_2_acronym }}</div>
                     {% endif %}
-                    <span class="absolute -bottom-1 -left-1 w-6 h-6 rounded-full border-[3px] border-gray-900 shadow-sm" style="background-color: #{{ driver_2_color|default:'9CA3AF' }}"></span>
+                    <span class="absolute -bottom-1 -left-1 w-6 h-6 rounded-full border-[3px] border-gray-900 shadow-sm"
+                        style="background-color: #{{ driver_2_color|default:'9CA3AF' }}"></span>
                 </div>
                 <span class="font-black text-xl text-white tracking-wide">{{ driver_2_acronym }}</span>
             </div>
         </div>
-        
+
     </div>
 </div>
 
 <!-- Active Annotation Banner -->
-<div id="activeAnnotationBox" class="mb-4 p-4 bg-gray-800 border border-gray-700 rounded min-h-[64px] flex items-center justify-between transition-all duration-200 opacity-40">
+<div id="activeAnnotationBox"
+    class="mb-4 p-4 bg-gray-800 border border-gray-700 rounded min-h-[64px] flex items-center justify-between transition-all duration-200 opacity-40">
     <div class="flex items-start space-x-3">
         <span class="text-amber-500 font-mono font-bold shrink-0" id="activeAnnotationTime">--:--.---</span>
-        <p class="text-gray-200 text-lg font-medium" id="activeAnnotationText">No annotation at this point in the lap.</p>
+        <p class="text-gray-200 text-lg font-medium" id="activeAnnotationText">No annotation at this point in the lap.
+        </p>
     </div>
     <!-- Step 8.4: Actions (Edit/Delete) container -->
     <div id="activeAnnotationActions" class="flex items-center space-x-2 hidden">
-        <button id="editAnnotationBtn" title="Edit Note" class="p-2 hover:bg-gray-700 text-blue-400 rounded transition-colors duration-200">
+        <button id="editAnnotationBtn" title="Edit Note"
+            class="p-2 hover:bg-gray-700 text-blue-400 rounded transition-colors duration-200">
             <!-- Pencil icon -->
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                </path>
             </svg>
         </button>
-        <button id="deleteAnnotationBtn" title="Delete Note" class="p-2 hover:bg-gray-700 text-red-400 rounded transition-colors duration-200">
+        <button id="deleteAnnotationBtn" title="Delete Note"
+            class="p-2 hover:bg-gray-700 text-red-400 rounded transition-colors duration-200">
             <!-- Trash icon -->
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                </path>
             </svg>
         </button>
     </div>
 </div>
 
 <!-- Replay Controls (moved to the top) -->
-<div id="replayControls" class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded flex items-center space-x-4 opacity-50 pointer-events-none">
-    <button id="playPauseBtn" class="w-32 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded transition-colors duration-200 flex items-center space-x-2 justify-center shrink-0">
-        <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+<div id="replayControls"
+    class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded flex items-center space-x-4 opacity-50 pointer-events-none">
+    <button id="playPauseBtn"
+        class="w-32 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded transition-colors duration-200 flex items-center space-x-2 justify-center shrink-0">
+        <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+        </svg>
         <span id="playPauseText">Play</span>
     </button>
     <div class="flex-grow flex items-center space-x-3">
         <span id="currentTimeLabel" class="text-gray-300 font-mono text-sm select-none">0:00.000</span>
-        <input id="replaySlider" type="range" min="0" max="100" step="0.05" value="0" class="flex-grow h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+        <input id="replaySlider" type="range" min="0" max="100" step="0.05" value="0"
+            class="flex-grow h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
         <span id="maxTimeLabel" class="text-gray-300 font-mono text-sm select-none">0:00.000</span>
     </div>
     <!-- Step 8.2: Conditionally render Add Note button only for the analysis creator -->
     {% if user.is_authenticated and user == analysis.creator %}
-    <button id="addAnnotationBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200 flex items-center space-x-2 shrink-0">
+    <button id="addAnnotationBtn"
+        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200 flex items-center space-x-2 shrink-0">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
         </svg>
@@ -106,23 +137,29 @@
     {% endif %}
 </div>
 
-<div id="chartsContainer" class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded" style="height: 800px; overflow: hidden; box-sizing: border-box;">
+<div id="chartsContainer" class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded"
+    style="height: 800px; overflow: hidden; box-sizing: border-box;">
     <p class="text-gray-400">Loading telemetry data...</p>
 </div>
 
 <!-- Step 7.2: Add Annotation Modal -->
 <div id="annotationModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center hidden z-50">
     <div class="bg-gray-800 border border-gray-700 p-6 rounded-lg w-full max-w-md shadow-2xl mx-4">
-        <h3 id="modalTitle" class="text-xl font-bold mb-4 text-white">Add Note at <span id="modalTimestamp" class="text-amber-500 font-mono">0:00.000</span></h3>
+        <h3 id="modalTitle" class="text-xl font-bold mb-4 text-white">Add Note at <span id="modalTimestamp"
+                class="text-amber-500 font-mono">0:00.000</span></h3>
         <form id="annotationForm">
             <input type="hidden" id="modalTimestampInput" name="timestamp">
             <div class="mb-4">
                 <label for="noteText" class="block text-gray-400 text-sm font-semibold mb-2">Note Content</label>
-                <textarea id="noteText" rows="4" required class="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:outline-none focus:border-blue-500 placeholder-gray-500" placeholder="Enter annotation text..."></textarea>
+                <textarea id="noteText" rows="4" required
+                    class="w-full bg-gray-900 border border-gray-700 rounded p-2 text-white focus:outline-none focus:border-blue-500 placeholder-gray-500"
+                    placeholder="Enter annotation text..."></textarea>
             </div>
             <div class="flex justify-end space-x-3">
-                <button type="button" id="closeModalBtn" class="px-4 py-2 bg-gray-700 hover:bg-gray-650 text-gray-200 font-bold rounded transition-colors duration-200">Cancel</button>
-                <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200">Save</button>
+                <button type="button" id="closeModalBtn"
+                    class="px-4 py-2 bg-gray-700 hover:bg-gray-650 text-gray-200 font-bold rounded transition-colors duration-200">Cancel</button>
+                <button type="submit"
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200">Save</button>
             </div>
         </form>
     </div>
@@ -131,19 +168,24 @@
 <!-- General Comments Section -->
 <div class="mt-12 bg-gray-800 border border-gray-700 rounded-lg p-6">
     <h2 class="text-2xl font-bold mb-6 text-white">General Discussion</h2>
-    
+
     <!-- Comment Input -->
     {% if user.is_authenticated %}
     <form id="commentForm" class="mb-8">
         <div class="mb-4">
             <label for="commentText" class="block text-gray-400 text-sm font-semibold mb-2">Leave a comment</label>
-            <textarea id="commentText" rows="3" required class="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-blue-500 placeholder-gray-500" placeholder="Join the discussion..."></textarea>
+            <textarea id="commentText" rows="3" required
+                class="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-blue-500 placeholder-gray-500"
+                placeholder="Join the discussion..."></textarea>
         </div>
-        <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200">Post Comment</button>
+        <button type="submit"
+            class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200">Post
+            Comment</button>
     </form>
     {% else %}
     <div class="mb-8 p-4 bg-gray-900 rounded border border-gray-800 text-center">
-        <p class="text-gray-400">You must be <a href="{% url 'login' %}?next={{ request.path }}" class="text-blue-400 hover:underline">logged in</a> to join the discussion.</p>
+        <p class="text-gray-400">You must be <a href="{% url 'login' %}?next={{ request.path }}"
+                class="text-blue-400 hover:underline">logged in</a> to join the discussion.</p>
     </div>
     {% endif %}
 
@@ -163,657 +205,28 @@
     </div>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', async function() {
-    const container = document.getElementById('chartsContainer');
-    const sessionKey = '{{ analysis.session_key }}';
-    const driver1Num = {{ analysis.driver_1 }};
-    const driver2Num = {{ analysis.driver_2 }};
-    const driver1Acronym = '{{ driver_1_acronym|escapejs }}';
-    const driver2Acronym = '{{ driver_2_acronym|escapejs }}';
-    const lapNumber1 = {{ analysis.lap_number_1 }};
-    const lapNumber2 = {{ analysis.lap_number_2 }};
-
-    // Parse existing annotations
-
-    const existingAnnotations = [
+<script id="analysis-data" type="application/json">
+{
+    "sessionKey": "{{ analysis.session_key|escapejs }}",
+    "driver1Num": {{ analysis.driver_1 }},
+    "driver2Num": {{ analysis.driver_2 }},
+    "driver1Acronym": "{{ driver_1_acronym|escapejs }}",
+    "driver2Acronym": "{{ driver_2_acronym|escapejs }}",
+    "lapNumber1": {{ analysis.lap_number_1 }},
+    "lapNumber2": {{ analysis.lap_number_2 }},
+    "currentUsername": "{{ user.username|escapejs }}",
+    "analysisId": {{ analysis.id }},
+    "annotations": [
         {% for annotation in annotations %}
         {
-            id: {{ annotation.id }},
-            timestamp: {{ annotation.timestamp }},
-            note_text: `{{ annotation.note_text|escapejs }}`,
-            created_by: `{{ annotation.created_by.username|escapejs }}`
-        },
+            "id": {{ annotation.id }},
+            "timestamp": {{ annotation.timestamp }},
+            "note_text": "{{ annotation.note_text|escapejs }}",
+            "created_by": "{{ annotation.created_by.username|escapejs }}"
+        }{% if not forloop.last %},{% endif %}
         {% endfor %}
-    ];
-
-    // Helper to format time in m:ss.SSS format
-    function formatTime(sec) {
-        if (sec === null || sec === undefined || isNaN(sec)) return '--:--.---';
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        const ms = Math.round((sec % 1) * 1000);
-        return `${m}:${s.toString().padStart(2, '0')}.${ms.toString().padStart(3, '0')}`;
-    }
-    
-    try {
-        // Fetch telemetry data for both drivers
-        const response = await fetch(`/api/telemetry/${sessionKey}/${driver1Num}/${lapNumber1}/${driver2Num}/${lapNumber2}`);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const telemetry = await response.json();
-        
-        const driver1Data = telemetry.driver_1.data;
-        const driver2Data = telemetry.driver_2.data;
-
-        // Convert absolute timestamps to elapsed seconds from each driver's lap start
-        function toElapsed(dates, t0) {
-            return dates.map(d => {
-                if (!d) return null;
-                return (new Date(d).getTime() - t0) / 1000;
-            });
-        }
-
-        // Each driver's first data point becomes t=0
-        const d1Dates = driver1Data.date || [];
-        const d2Dates = driver2Data.date || [];
-        const d1T0 = d1Dates.length ? new Date(d1Dates[0]).getTime() : 0;
-        const d2T0 = d2Dates.length ? new Date(d2Dates[0]).getTime() : 0;
-        const d1Elapsed = toElapsed(d1Dates, d1T0);
-        const d2Elapsed = toElapsed(d2Dates, d2T0);
-        
-        // Pre-format elapsed times in m:ss.SSS for hover pop-ups
-        const d1FormattedTime = d1Elapsed.map(sec => formatTime(sec));
-        const d2FormattedTime = d2Elapsed.map(sec => formatTime(sec));
-        
-        // --- Speed subplot (top) ---
-        const speedTrace1 = {
-            x: d1Elapsed,
-            y: driver1Data.speed,
-            text: d1FormattedTime,
-            name: `${driver1Acronym}`,
-            mode: 'lines',
-            line: { color: '#EF4444', width: 2 },
-            hovertemplate: '%{y} km/h at %{text}<extra>' + driver1Acronym + '</extra>',
-            yaxis: 'y1'
-        };
-        
-        const speedTrace2 = {
-            x: d2Elapsed,
-            y: driver2Data.speed,
-            text: d2FormattedTime,
-            name: `${driver2Acronym}`,
-            mode: 'lines',
-            line: { color: '#3B82F6', width: 2 },
-            hovertemplate: '%{y} km/h at %{text}<extra>' + driver2Acronym + '</extra>',
-            yaxis: 'y1'
-        };
-        
-        // --- Throttle subplot (middle) ---
-        const throttleTrace1 = {
-            x: d1Elapsed,
-            y: driver1Data.throttle,
-            text: d1FormattedTime,
-            name: `${driver1Acronym} - Throttle`,
-            mode: 'lines',
-            line: { color: '#EF4444', width: 2 },
-            hovertemplate: '%{y}% at %{text}<extra>' + driver1Acronym + ' Throttle</extra>',
-            yaxis: 'y2'
-        };
-        
-        const throttleTrace2 = {
-            x: d2Elapsed,
-            y: driver2Data.throttle,
-            text: d2FormattedTime,
-            name: `${driver2Acronym} - Throttle`,
-            mode: 'lines',
-            line: { color: '#3B82F6', width: 2 },
-            hovertemplate: '%{y}% at %{text}<extra>' + driver2Acronym + ' Throttle</extra>',
-            yaxis: 'y2'
-        };
-        
-        // --- Brake subplot (bottom) ---
-        const brakeTrace1 = {
-            x: d1Elapsed,
-            y: driver1Data.brake,
-            text: d1FormattedTime,
-            name: `${driver1Acronym} - Brake`,
-            mode: 'lines',
-            line: { color: '#EF4444', width: 2 },
-            hovertemplate: '%{y}% at %{text}<extra>' + driver1Acronym + ' Brake</extra>',
-            yaxis: 'y3'
-        };
-        
-        const brakeTrace2 = {
-            x: d2Elapsed,
-            y: driver2Data.brake,
-            text: d2FormattedTime,
-            name: `${driver2Acronym} - Brake`,
-            mode: 'lines',
-            line: { color: '#3B82F6', width: 2 },
-            hovertemplate: '%{y}% at %{text}<extra>' + driver2Acronym + ' Brake</extra>',
-            yaxis: 'y3'
-        };
-        
-        const data = [
-            speedTrace1, speedTrace2,
-            throttleTrace1, throttleTrace2,
-            brakeTrace1, brakeTrace2
-        ];
-        
-        const layout = {
-            title: 'F1 Telemetry Comparison',
-            height: 800,
-            showlegend: false,
-            hovermode: 'x unified',
-            template: 'plotly_dark',
-            xaxis: { title: 'Time', domain: [0, 1], anchor: 'y3' },
-            yaxis:  {
-                title: { text: 'Speed (km/h)', font: { color: '#F3F4F6', size: 13 }, standoff: 10 },
-                domain: [0.68, 1]
-            },
-            yaxis2: {
-                title: { text: 'Throttle (%)', font: { color: '#F3F4F6', size: 13 }, standoff: 10 },
-                domain: [0.36, 0.64], anchor: 'x'
-            },
-            yaxis3: {
-                title: { text: 'Brake (%)', font: { color: '#F3F4F6', size: 13 }, standoff: 10 },
-                domain: [0.0, 0.32], anchor: 'x'
-            },
-            margin: { t: 20, l: 60, r: 30, b: 40 },
-            plot_bgcolor: '#111827',
-            paper_bgcolor: '#1F2937',
-            font: { color: '#F3F4F6' },
-            shapes: [{
-                type: 'line',
-                xref: 'x',
-                yref: 'paper',
-                x0: 0,
-                y0: 0,
-                x1: 0,
-                y1: 1,
-                line: {
-                    color: '#F59E0B',
-                    width: 2,
-                    dash: 'solid'
-                }
-            }]
-        };
-        
-        // Prepare shapes for existing annotations (dashed lines)
-        const annotationShapes = existingAnnotations.map(ann => ({
-            type: 'line',
-            xref: 'x',
-            yref: 'paper',
-            x0: ann.timestamp,
-            y0: 0,
-            x1: ann.timestamp,
-            y1: 1,
-            line: {
-                color: '#9CA3AF',
-                width: 1.5,
-                dash: 'dash'
-            }
-        }));
-
-        function getLayoutShapes(replayTime) {
-            const replayShape = {
-                type: 'line',
-                xref: 'x',
-                yref: 'paper',
-                x0: replayTime,
-                y0: 0,
-                x1: replayTime,
-                y1: 1,
-                line: {
-                    color: '#F59E0B',
-                    width: 2,
-                    dash: 'solid'
-                }
-            };
-            return [replayShape, ...annotationShapes];
-        }
-
-        // Apply initial layout shapes
-        layout.shapes = getLayoutShapes(0);
-        
-        container.innerHTML = '';
-        Plotly.newPlot('chartsContainer', data, layout, { responsive: true, displayModeBar: false });
-
-        // --- Replay Controls Logic ---
-        const replayControls = document.getElementById('replayControls');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const playIcon = document.getElementById('playIcon');
-        const pauseIcon = document.getElementById('pauseIcon');
-        const playPauseText = document.getElementById('playPauseText');
-        const replaySlider = document.getElementById('replaySlider');
-        const currentTimeLabel = document.getElementById('currentTimeLabel');
-        const maxTimeLabel = document.getElementById('maxTimeLabel');
-
-        const maxDuration = Math.max(
-            d1Elapsed.length ? d1Elapsed[d1Elapsed.length - 1] : 0,
-            d2Elapsed.length ? d2Elapsed[d2Elapsed.length - 1] : 0
-        );
-
-        // Configure minutes:seconds ticks on x-axis
-        const ticksCount = 10;
-        const tickvals = [];
-        const ticktext = [];
-        for (let i = 0; i <= ticksCount; i++) {
-            const val = (maxDuration / ticksCount) * i;
-            tickvals.push(val);
-            ticktext.push(formatTime(val));
-        }
-
-        // Apply dynamic ticks to x-axis
-        Plotly.relayout('chartsContainer', {
-            'xaxis.tickvals': tickvals,
-            'xaxis.ticktext': ticktext
-        });
-
-        replaySlider.max = maxDuration;
-        maxTimeLabel.textContent = formatTime(maxDuration);
-        replayControls.classList.remove('opacity-50', 'pointer-events-none');
-
-        let currentTimestamp = 0;
-        let playbackInterval = null;
-
-        function updateReplay(timestamp, triggerSliderUpdate = true) {
-            currentTimestamp = Math.max(0, Math.min(timestamp, maxDuration));
-            
-            currentTimeLabel.textContent = formatTime(currentTimestamp);
-            if (triggerSliderUpdate) {
-                replaySlider.value = currentTimestamp;
-            }
-
-            const update = {
-                shapes: getLayoutShapes(currentTimestamp)
-            };
-            Plotly.relayout('chartsContainer', update);
-
-            // Update active annotation banner
-            updateActiveAnnotation(currentTimestamp);
-        }
-
-        function play() {
-            if (playbackInterval) return;
-            
-            if (currentTimestamp >= maxDuration) {
-                updateReplay(0);
-            }
-
-            const step = 0.05; // seconds to advance per tick
-            const intervalTime = 50; // milliseconds per tick (real-time: 50ms interval advances 0.05s)
-            
-            playbackInterval = setInterval(() => {
-                let nextTime = currentTimestamp + step;
-                if (nextTime >= maxDuration) {
-                    updateReplay(maxDuration);
-                    pause();
-                } else {
-                    updateReplay(nextTime);
-                }
-            }, intervalTime);
-
-            // Transition button styles & text to Pause state
-            playIcon.classList.add('hidden');
-            pauseIcon.classList.remove('hidden');
-            playPauseText.textContent = 'Pause';
-            playPauseBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
-            playPauseBtn.classList.add('bg-amber-600', 'hover:bg-amber-700');
-        }
-
-        function pause() {
-            if (playbackInterval) {
-                clearInterval(playbackInterval);
-                playbackInterval = null;
-            }
-            // Transition button styles & text to Play state
-            pauseIcon.classList.add('hidden');
-            playIcon.classList.remove('hidden');
-            playPauseText.textContent = 'Play';
-            playPauseBtn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
-            playPauseBtn.classList.add('bg-green-600', 'hover:bg-green-700');
-        }
-
-        playPauseBtn.addEventListener('click', () => {
-            if (playbackInterval) {
-                pause();
-            } else {
-                play();
-            }
-        });
-
-        replaySlider.addEventListener('input', (e) => {
-            pause();
-            updateReplay(parseFloat(e.target.value), false);
-        });
-
-        // --- Modal & Annotation Creation Logic ---
-        const addAnnotationBtn = document.getElementById('addAnnotationBtn');
-        const annotationModal = document.getElementById('annotationModal');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-        const annotationForm = document.getElementById('annotationForm');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalTimestamp = document.getElementById('modalTimestamp');
-        const modalTimestampInput = document.getElementById('modalTimestampInput');
-        const noteTextarea = document.getElementById('noteText');
-        const currentUsername = '{{ user.username|escapejs }}';
-
-        let editingAnnotationId = null;
-
-        // Helper to get CSRF token
-        function getCookie(name) {
-            let cookieValue = null;
-            if (document.cookie && document.cookie !== '') {
-                const cookies = document.cookie.split(';');
-                for (let i = 0; i < cookies.length; i++) {
-                    const cookie = cookies[i].trim();
-                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                        break;
-                    }
-                }
-            }
-            return cookieValue;
-        }
-
-        // Rebuild Plotly shapes from local annotations list
-        function rebuildAnnotationShapes() {
-            annotationShapes.length = 0;
-            existingAnnotations.forEach(ann => {
-                annotationShapes.push({
-                    type: 'line',
-                    xref: 'x',
-                    yref: 'paper',
-                    x0: ann.timestamp,
-                    y0: 0,
-                    x1: ann.timestamp,
-                    y1: 1,
-                    line: {
-                        color: '#9CA3AF',
-                        width: 1.5,
-                        dash: 'dash'
-                    }
-                });
-            });
-        }
-
-        // Open modal for creation
-        if (addAnnotationBtn) {
-            addAnnotationBtn.addEventListener('click', () => {
-                pause(); // Pause playback when adding note
-                editingAnnotationId = null;
-                modalTitle.childNodes[0].textContent = "Add Note at ";
-                
-                modalTimestamp.textContent = formatTime(currentTimestamp);
-                modalTimestampInput.value = currentTimestamp.toFixed(2);
-                
-                annotationModal.classList.remove('hidden');
-                noteTextarea.focus();
-            });
-        }
-
-        // Close modal helper
-        function hideModal() {
-            annotationModal.classList.add('hidden');
-            noteTextarea.value = '';
-            editingAnnotationId = null;
-        }
-
-        closeModalBtn.addEventListener('click', hideModal);
-
-        // Click outside modal to close
-        annotationModal.addEventListener('click', (e) => {
-            if (e.target === annotationModal) {
-                hideModal();
-            }
-        });
-
-        // ESC key to close
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !annotationModal.classList.contains('hidden')) {
-                hideModal();
-            }
-        });
-
-        // Current active annotation instance
-        let currentActiveAnn = null;
-
-        // Helper to update active annotation box
-        function updateActiveAnnotation(timestamp) {
-            const activeBox = document.getElementById('activeAnnotationBox');
-            const activeTime = document.getElementById('activeAnnotationTime');
-            const activeText = document.getElementById('activeAnnotationText');
-            const activeActions = document.getElementById('activeAnnotationActions');
-
-            let activeAnn = null;
-            for (let i = 0; i < existingAnnotations.length; i++) {
-                if (existingAnnotations[i].timestamp <= timestamp) {
-                    activeAnn = existingAnnotations[i];
-                } else {
-                    break;
-                }
-            }
-
-            currentActiveAnn = activeAnn;
-
-            if (activeAnn) {
-                activeTime.textContent = formatTime(activeAnn.timestamp);
-                activeText.textContent = activeAnn.note_text;
-                activeBox.classList.remove('opacity-40');
-                
-                // Show Edit/Delete only if logged-in user is the creator
-                if (activeAnn.created_by === currentUsername) {
-                    activeActions.classList.remove('hidden');
-                } else {
-                    activeActions.classList.add('hidden');
-                }
-            } else {
-                activeTime.textContent = '--:--.---';
-                activeText.textContent = 'No annotation at this point in the lap.';
-                activeActions.classList.add('hidden');
-                activeBox.classList.add('opacity-40');
-            }
-        }
-
-        // Set initial state of the active annotation box
-        updateActiveAnnotation(0);
-
-        // Edit active annotation action
-        const editAnnotationBtn = document.getElementById('editAnnotationBtn');
-        if (editAnnotationBtn) {
-            editAnnotationBtn.addEventListener('click', () => {
-                if (!currentActiveAnn) return;
-                pause();
-                
-                editingAnnotationId = currentActiveAnn.id;
-                modalTitle.childNodes[0].textContent = "Edit Note at ";
-                
-                modalTimestamp.textContent = formatTime(currentActiveAnn.timestamp);
-                modalTimestampInput.value = currentActiveAnn.timestamp.toFixed(2);
-                noteTextarea.value = currentActiveAnn.note_text;
-                
-                annotationModal.classList.remove('hidden');
-                noteTextarea.focus();
-            });
-        }
-
-        // Delete active annotation action
-        const deleteAnnotationBtn = document.getElementById('deleteAnnotationBtn');
-        if (deleteAnnotationBtn) {
-            deleteAnnotationBtn.addEventListener('click', async () => {
-                if (!currentActiveAnn) return;
-                pause();
-
-                if (!confirm("Are you sure you want to delete this annotation?")) {
-                    return;
-                }
-
-                try {
-                    const response = await fetch(`/api/annotations/${currentActiveAnn.id}`, {
-                        method: 'DELETE',
-                        headers: {
-                            'X-CSRFToken': getCookie('csrftoken')
-                        }
-                    });
-
-                    if (!response.ok) {
-                        throw new Error('Failed to delete annotation');
-                    }
-
-                    // Remove from local list
-                    const idx = existingAnnotations.findIndex(a => a.id === currentActiveAnn.id);
-                    if (idx !== -1) {
-                        existingAnnotations.splice(idx, 1);
-                    }
-
-                    // Rebuild and update shapes
-                    rebuildAnnotationShapes();
-                    updateReplay(currentTimestamp);
-
-                } catch (err) {
-                    console.error(err);
-                    alert('Error deleting annotation: ' + err.message);
-                }
-            });
-        }
-
-        // Form submit (handles both Create and Edit)
-        annotationForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const timestampVal = parseFloat(modalTimestampInput.value);
-            const textVal = noteTextarea.value.trim();
-
-            if (!textVal) return;
-
-            try {
-                let response;
-                if (editingAnnotationId) {
-                    // PUT / UPDATE mode
-                    response = await fetch(`/api/annotations/${editingAnnotationId}`, {
-                        method: 'PUT',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': getCookie('csrftoken')
-                        },
-                        body: JSON.stringify({
-                            note_text: textVal
-                        })
-                    });
-                } else {
-                    // POST / CREATE mode
-                    response = await fetch('/api/annotations', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': getCookie('csrftoken')
-                        },
-                        body: JSON.stringify({
-                            analysis_id: {{ analysis.id }},
-                            timestamp: timestampVal,
-                            note_text: textVal
-                        })
-                    });
-                }
-
-                if (!response.ok) {
-                    throw new Error('Failed to save annotation');
-                }
-
-                const savedAnn = await response.json();
-                
-                if (editingAnnotationId) {
-                    // Update note text in local list
-                    const idx = existingAnnotations.findIndex(a => a.id === savedAnn.id);
-                    if (idx !== -1) {
-                        existingAnnotations[idx].note_text = savedAnn.note_text;
-                    }
-                } else {
-                    // Add new note to local list
-                    existingAnnotations.push(savedAnn);
-                    existingAnnotations.sort((a, b) => a.timestamp - b.timestamp);
-                }
-
-                // Rebuild and update
-                rebuildAnnotationShapes();
-                updateReplay(currentTimestamp);
-
-                // Hide modal
-                hideModal();
-
-            } catch (err) {
-                console.error(err);
-                alert('Error saving annotation: ' + err.message);
-            }
-        });
-
-        // --- Comment Submission Logic ---
-        const commentForm = document.getElementById('commentForm');
-        const commentText = document.getElementById('commentText');
-        const commentsFeed = document.getElementById('commentsFeed');
-
-        if (commentForm) {
-            commentForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const textVal = commentText.value.trim();
-                if (!textVal) return;
-
-                try {
-                    const response = await fetch('/api/comments', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': getCookie('csrftoken')
-                        },
-                        body: JSON.stringify({
-                            analysis_id: {{ analysis.id }},
-                            text: textVal
-                        })
-                    });
-
-                    if (!response.ok) {
-                        throw new Error('Failed to post comment');
-                    }
-
-                    const comment = await response.json();
-                    
-                    // Clear textarea
-                    commentText.value = '';
-
-                    // Remove empty message if exists
-                    const noCommentsMsg = document.getElementById('noCommentsMsg');
-                    if (noCommentsMsg) {
-                        noCommentsMsg.remove();
-                    }
-
-                    // Dynamically prepend new comment (newest first!)
-                    const commentEl = document.createElement('div');
-                    commentEl.className = 'p-4 bg-gray-900 border border-gray-800 rounded';
-                    commentEl.innerHTML = `
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="font-semibold text-blue-400 comment-username"></span>
-                            <span class="text-xs text-gray-500 comment-date"></span>
-                        </div>
-                        <p class="text-gray-300 comment-text"></p>
-                    `;
-                    commentEl.querySelector('.comment-username').textContent = comment.username;
-                    commentEl.querySelector('.comment-date').textContent = comment.created_at;
-                    commentEl.querySelector('.comment-text').textContent = comment.text;
-                    commentsFeed.insertBefore(commentEl, commentsFeed.firstChild);
-
-                } catch (err) {
-                    console.error(err);
-                    alert('Error posting comment: ' + err.message);
-                }
-            });
-        }
-
-    } catch (error) {
-        console.error('Error fetching telemetry:', error);
-        container.innerHTML = '<p class="text-red-500">Error loading telemetry data. Please try again.</p>';
-    }
-});
+    ]
+}
 </script>
+<script src="{% static 'js/analysis_detail.js' %}"></script>
 {% endblock %}

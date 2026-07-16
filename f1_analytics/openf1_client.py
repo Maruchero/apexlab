@@ -86,7 +86,6 @@ def fetch_telemetry(session_key: str, driver_number: int, lap_number: int) -> Di
             )
             return {}
 
-
         # --- Step 2: Fetch car_data within the lap time window ---
         lap = laps[0]
         date_start = lap.get("date_start")

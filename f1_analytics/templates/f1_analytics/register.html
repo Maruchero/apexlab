@@ -8,23 +8,28 @@
     <form method="POST">
         {% csrf_token %}
         {% if form.errors %}
-            <div class="bg-red-900 border border-red-700 text-red-100 px-4 py-2 rounded mb-4">
-                Please correct the errors below.
-            </div>
+        <div class="bg-red-900 border border-red-700 text-red-100 px-4 py-2 rounded mb-4">
+            Please correct the errors below.
+        </div>
         {% endif %}
         {% for field in form %}
-            <div class="mb-4">
-                <label for="{{ field.id_for_label }}" class="block text-gray-400 text-sm font-semibold mb-2">{{ field.label }}</label>
-                <input type="{% if 'password' in field.name %}password{% else %}text{% endif %}" name="{{ field.name }}" required id="{{ field.id_for_label }}" class="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-blue-500">
-                {% if field.help_text %}
-                    <p class="text-xs text-gray-500 mt-1 select-none">{{ field.help_text }}</p>
-                {% endif %}
-                {% if field.errors %}
-                    <p class="text-xs text-red-400 mt-1">{{ field.errors.as_text }}</p>
-                {% endif %}
-            </div>
+        <div class="mb-4">
+            <label for="{{ field.id_for_label }}" class="block text-gray-400 text-sm font-semibold mb-2">
+                {{ field.label }}
+            </label>
+            <input type="{% if 'password' in field.name %}password{% else %}text{% endif %}" name="{{ field.name }}"
+                required id="{{ field.id_for_label }}"
+                class="w-full bg-gray-900 border border-gray-700 rounded p-3 text-white focus:outline-none focus:border-blue-500">
+            {% if field.help_text %}
+            <p class="text-xs text-gray-500 mt-1 select-none">{{ field.help_text }}</p>
+            {% endif %}
+            {% if field.errors %}
+            <p class="text-xs text-red-400 mt-1">{{ field.errors.as_text }}</p>
+            {% endif %}
+        </div>
         {% endfor %}
-        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200">Register</button>
+        <button type="submit"
+            class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200">Register</button>
     </form>
     <p class="mt-4 text-center text-gray-400 text-sm">
         Already have an account? <a href="{% url 'login' %}" class="text-blue-400 hover:underline">Login here</a>.

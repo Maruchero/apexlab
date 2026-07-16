@@ -16,7 +16,8 @@
 </div>
 {% else %}
 <div class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded">
-    <p class="text-gray-300"><a href="/admin/login/" class="text-blue-400 hover:text-blue-300">Login</a> to create new analyses and add annotations.</p>
+    <p class="text-gray-300"><a href="/admin/login/" class="text-blue-400 hover:text-blue-300">Login</a> to create new
+        analyses and add annotations.</p>
 </div>
 {% endif %}
 
@@ -25,10 +26,12 @@
     <h2 class="text-2xl font-bold mb-4">Recent Analyses</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {% for analysis in recent_analyses %}
-        <a href="{% url 'analysis_detail' analysis.id %}" class="p-4 bg-gray-800 border border-gray-700 rounded hover:border-blue-500 transition">
+        <a href="{% url 'analysis_detail' analysis.id %}"
+            class="p-4 bg-gray-800 border border-gray-700 rounded hover:border-blue-500 transition">
             <h3 class="text-lg font-semibold text-blue-400 mb-2">{{ analysis.title }}</h3>
             <p class="text-sm text-gray-400 mb-2">Session: {{ analysis.session_key }}</p>
-            <p class="text-sm text-gray-400 mb-2">Drivers: #{{ analysis.driver_1 }} (L{{ analysis.lap_number_1 }}) vs #{{ analysis.driver_2 }} (L{{ analysis.lap_number_2 }})</p>
+            <p class="text-sm text-gray-400 mb-2">Drivers: #{{ analysis.driver_1 }} (L{{ analysis.lap_number_1 }}) vs
+                #{{ analysis.driver_2 }} (L{{ analysis.lap_number_2 }})</p>
             <p class="text-xs text-gray-500">Created: {{ analysis.created_at|date:"Y-m-d H:i" }}</p>
         </a>
         {% endfor %}
@@ -36,7 +39,9 @@
 </div>
 {% else %}
 <div class="p-4 bg-gray-800 border border-gray-700 rounded">
-    <p class="text-gray-400">No analyses yet. {% if user.is_authenticated %}<a href="{% url 'new_analysis' %}" class="text-blue-400 hover:text-blue-300">Create one now</a>{% endif %}</p>
+    <p class="text-gray-400">No analyses yet. {% if user.is_authenticated %}
+        <a href="{% url 'new_analysis' %}" class="text-blue-400 hover:text-blue-300">Create one now</a>{% endif %}
+    </p>
 </div>
 {% endif %}
 
