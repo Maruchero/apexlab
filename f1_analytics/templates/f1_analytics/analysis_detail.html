@@ -741,11 +741,14 @@ document.addEventListener('DOMContentLoaded', async function() {
                     commentEl.className = 'p-4 bg-gray-900 border border-gray-800 rounded';
                     commentEl.innerHTML = `
                         <div class="flex justify-between items-center mb-2">
-                            <span class="font-semibold text-blue-400">${comment.username}</span>
-                            <span class="text-xs text-gray-500">${comment.created_at}</span>
+                            <span class="font-semibold text-blue-400 comment-username"></span>
+                            <span class="text-xs text-gray-500 comment-date"></span>
                         </div>
-                        <p class="text-gray-300">${comment.text}</p>
+                        <p class="text-gray-300 comment-text"></p>
                     `;
+                    commentEl.querySelector('.comment-username').textContent = comment.username;
+                    commentEl.querySelector('.comment-date').textContent = comment.created_at;
+                    commentEl.querySelector('.comment-text').textContent = comment.text;
                     commentsFeed.insertBefore(commentEl, commentsFeed.firstChild);
 
                 } catch (err) {

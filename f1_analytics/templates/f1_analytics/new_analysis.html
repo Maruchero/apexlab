@@ -82,6 +82,43 @@
 <script>
 const API_BASE = '/api/';
 
+const titleInput = document.getElementById('title');
+let titleManuallyEdited = false;
+
+titleInput.addEventListener('input', () => {
+    titleManuallyEdited = true;
+});
+
+function generateAutoTitle() {
+    if (titleManuallyEdited) return;
+
+    const meetingSelect = document.getElementById('meeting');
+    const sessionSelect = document.getElementById('session');
+    const d1Select = document.getElementById('driver1');
+    const d2Select = document.getElementById('driver2');
+    const lapInput = document.getElementById('lap');
+
+    if (meetingSelect.value && sessionSelect.value && d1Select.value && d2Select.value && lapInput.value) {
+        const meetingText = meetingSelect.options[meetingSelect.selectedIndex].text.split('(')[0].trim();
+        const sessionText = sessionSelect.options[sessionSelect.selectedIndex].text;
+        
+        let d1Acr = `Driver ${d1Select.value}`;
+        let d2Acr = `Driver ${d2Select.value}`;
+        try { d1Acr = d1Select.options[d1Select.selectedIndex].text.split(' ')[2]; } catch(e){}
+        try { d2Acr = d2Select.options[d2Select.selectedIndex].text.split(' ')[2]; } catch(e){}
+
+        titleInput.value = `${d1Acr} vs ${d2Acr} - ${meetingText} ${sessionText} - Lap ${lapInput.value}`;
+    }
+}
+
+document.getElementById('lap').addEventListener('input', generateAutoTitle);
+
+function resetDropdown(id, defaultText) {
+    const el = document.getElementById(id);
+    el.disabled = true;
+    el.innerHTML = `<option value="">-- ${defaultText} --</option>`;
+}
+
 async function loadYears() {
     try {
         const response = await fetch(API_BASE + 'years');
@@ -103,11 +140,15 @@ async function loadYears() {
 
 document.getElementById('year').addEventListener('change', async function() {
     const year = this.value;
-    if (!year) {
-        document.getElementById('meeting').disabled = true;
-        document.getElementById('meeting').innerHTML = '<option value="">-- Select a meeting --</option>';
-        return;
-    }
+    
+    // Cascading reset
+    resetDropdown('meeting', 'Select a meeting');
+    resetDropdown('session', 'Select a session');
+    resetDropdown('driver1', 'Select driver 1');
+    resetDropdown('driver2', 'Select driver 2');
+
+    if (!year) return;
+    
     try {
         const response = await fetch(API_BASE + `meetings/${year}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -129,11 +170,14 @@ document.getElementById('year').addEventListener('change', async function() {
 
 document.getElementById('meeting').addEventListener('change', async function() {
     const meeting_key = this.value;
-    if (!meeting_key) {
-        document.getElementById('session').disabled = true;
-        document.getElementById('session').innerHTML = '<option value="">-- Select a session --</option>';
-        return;
-    }
+    
+    // Cascading reset
+    resetDropdown('session', 'Select a session');
+    resetDropdown('driver1', 'Select driver 1');
+    resetDropdown('driver2', 'Select driver 2');
+
+    if (!meeting_key) return;
+    
     try {
         const response = await fetch(API_BASE + `sessions/${meeting_key}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -157,13 +201,12 @@ document.getElementById('session').addEventListener('change', async function() {
     const session_key = this.value;
     document.getElementById('session_key').value = session_key;
     
-    if (!session_key) {
-        document.getElementById('driver1').disabled = true;
-        document.getElementById('driver2').disabled = true;
-        document.getElementById('driver1').innerHTML = '<option value="">-- Select driver 1 --</option>';
-        document.getElementById('driver2').innerHTML = '<option value="">-- Select driver 2 --</option>';
-        return;
-    }
+    // Cascading reset
+    resetDropdown('driver1', 'Select driver 1');
+    resetDropdown('driver2', 'Select driver 2');
+
+    if (!session_key) return;
+    
     try {
         const response = await fetch(API_BASE + `drivers/${session_key}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -195,6 +238,9 @@ document.getElementById('session').addEventListener('change', async function() {
         console.error('Error loading drivers:', error);
     }
 });
+
+document.getElementById('driver1').addEventListener('change', generateAutoTitle);
+document.getElementById('driver2').addEventListener('change', generateAutoTitle);
 
 loadYears();
 </script>
