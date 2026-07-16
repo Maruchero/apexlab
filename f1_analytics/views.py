@@ -22,7 +22,8 @@ def new_analysis(request):
         session_key = request.POST.get('session_key')
         driver_1 = request.POST.get('driver_1')
         driver_2 = request.POST.get('driver_2')
-        lap_number = request.POST.get('lap_number')
+        lap_number_1 = request.POST.get('lap_number_1')
+        lap_number_2 = request.POST.get('lap_number_2')
         
         # Create analysis and redirect to detail page
         analysis = SavedAnalysis.objects.create(
@@ -31,7 +32,8 @@ def new_analysis(request):
             session_key=session_key,
             driver_1=int(driver_1),
             driver_2=int(driver_2),
-            lap_number=int(lap_number) if lap_number else 1,
+            lap_number_1=int(lap_number_1) if lap_number_1 else 1,
+            lap_number_2=int(lap_number_2) if lap_number_2 else 1,
         )
         return redirect('analysis_detail', analysis_id=analysis.id)
     

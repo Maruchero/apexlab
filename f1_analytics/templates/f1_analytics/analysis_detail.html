@@ -40,7 +40,7 @@
             <!-- VS & Lap -->
             <div class="flex flex-col items-center justify-center px-2">
                 <span class="text-2xl font-black text-gray-600 italic">VS</span>
-                <span class="text-sm font-bold text-blue-400 bg-blue-400/10 px-3 py-1 rounded-full mt-3 border border-blue-400/20">Lap {{ analysis.lap_number }}</span>
+                <span class="text-sm font-bold text-blue-400 bg-blue-400/10 px-3 py-1 rounded-full mt-3 border border-blue-400/20 text-center whitespace-nowrap">L{{ analysis.lap_number_1 }} vs L{{ analysis.lap_number_2 }}</span>
             </div>
 
             <!-- Driver 2 -->
@@ -171,9 +171,11 @@ document.addEventListener('DOMContentLoaded', async function() {
     const driver2Num = {{ analysis.driver_2 }};
     const driver1Acronym = '{{ driver_1_acronym|escapejs }}';
     const driver2Acronym = '{{ driver_2_acronym|escapejs }}';
-    const lapNumber = {{ analysis.lap_number }};
+    const lapNumber1 = {{ analysis.lap_number_1 }};
+    const lapNumber2 = {{ analysis.lap_number_2 }};
 
     // Parse existing annotations
+
     const existingAnnotations = [
         {% for annotation in annotations %}
         {
@@ -196,7 +198,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     
     try {
         // Fetch telemetry data for both drivers
-        const response = await fetch(`/api/telemetry/${sessionKey}/${driver1Num}/${driver2Num}/${lapNumber}`);
+        const response = await fetch(`/api/telemetry/${sessionKey}/${driver1Num}/${lapNumber1}/${driver2Num}/${lapNumber2}`);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }

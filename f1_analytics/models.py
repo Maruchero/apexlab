@@ -8,7 +8,8 @@ class SavedAnalysis(models.Model):
     session_key = models.CharField(max_length=255)
     driver_1 = models.IntegerField(help_text="Driver number for first driver")
     driver_2 = models.IntegerField(help_text="Driver number for second driver")
-    lap_number = models.IntegerField()
+    lap_number_1 = models.IntegerField(default=1)
+    lap_number_2 = models.IntegerField(default=1)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

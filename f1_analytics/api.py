@@ -1,5 +1,5 @@
 from ninja import NinjaAPI, Schema
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from .openf1_client import (
     fetch_years,
     fetch_meetings,
@@ -15,8 +15,8 @@ class MeetingSchema(Schema):
     meeting_name: str
     circuit_short_name: str
     year: int
-    country_flag: str = None
-    circuit_image: str = None
+    country_flag: Optional[str] = None
+    circuit_image: Optional[str] = None
 
 class SessionSchema(Schema):
     session_key: str
@@ -28,9 +28,9 @@ class DriverSchema(Schema):
     first_name: str
     last_name: str
     team_name: str
-    name_acronym: str = None
-    headshot_url: str = None
-    team_colour: str = None
+    name_acronym: Optional[str] = None
+    headshot_url: Optional[str] = None
+    team_colour: Optional[str] = None
 
 @api.get("/years", response=List[int])
 def get_years(request):
@@ -70,11 +70,11 @@ def get_drivers(request, session_key: str):
         team_colour=d.get('team_colour')
     ) for d in drivers]
 
-@api.get("/telemetry/{str:session_key}/{int:driver_1}/{int:driver_2}/{int:lap_number}", response=Dict[str, Any])
-def get_telemetry(request, session_key: str, driver_1: int, driver_2: int, lap_number: int):
-    """Fetch telemetry data for two drivers in a given session/lap."""
-    driver1_data = fetch_telemetry(session_key, driver_1, lap_number)
-    driver2_data = fetch_telemetry(session_key, driver_2, lap_number)
+@api.get("/telemetry/{str:session_key}/{int:driver_1}/{int:lap_number_1}/{int:driver_2}/{int:lap_number_2}", response=Dict[str, Any])
+def get_telemetry(request, session_key: str, driver_1: int, lap_number_1: int, driver_2: int, lap_number_2: int):
+    """Fetch telemetry data for two drivers on specific laps in a given session."""
+    driver1_data = fetch_telemetry(session_key, driver_1, lap_number_1)
+    driver2_data = fetch_telemetry(session_key, driver_2, lap_number_2)
     
     return {
         'driver_1': {

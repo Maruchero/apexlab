@@ -4,7 +4,7 @@ from .models import SavedAnalysis, TelemetryAnnotation, GeneralComment
 
 @admin.register(SavedAnalysis)
 class SavedAnalysisAdmin(admin.ModelAdmin):
-    list_display = ('title', 'creator', 'session_key', 'driver_1', 'driver_2', 'lap_number', 'created_at')
+    list_display = ('title', 'creator', 'session_key', 'driver_1', 'driver_2', 'lap_number_1', 'lap_number_2', 'created_at')
     list_filter = ('created_at', 'creator')
     search_fields = ('title', 'session_key')
     readonly_fields = ('created_at',)

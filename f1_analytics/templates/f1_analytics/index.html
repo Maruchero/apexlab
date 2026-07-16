@@ -28,7 +28,7 @@
         <a href="{% url 'analysis_detail' analysis.id %}" class="p-4 bg-gray-800 border border-gray-700 rounded hover:border-blue-500 transition">
             <h3 class="text-lg font-semibold text-blue-400 mb-2">{{ analysis.title }}</h3>
             <p class="text-sm text-gray-400 mb-2">Session: {{ analysis.session_key }}</p>
-            <p class="text-sm text-gray-400 mb-2">Drivers: #{{ analysis.driver_1 }} vs #{{ analysis.driver_2 }} - Lap {{ analysis.lap_number }}</p>
+            <p class="text-sm text-gray-400 mb-2">Drivers: #{{ analysis.driver_1 }} (L{{ analysis.lap_number_1 }}) vs #{{ analysis.driver_2 }} (L{{ analysis.lap_number_2 }})</p>
             <p class="text-xs text-gray-500">Created: {{ analysis.created_at|date:"Y-m-d H:i" }}</p>
         </a>
         {% endfor %}
