@@ -144,3 +144,34 @@ def delete_annotation(request, annotation_id: int):
         raise HttpError(403, "You do not own this annotation.")
     annotation.delete()
     return {"success": True}
+
+
+# --- Comments schemas and endpoints ---
+from .models import GeneralComment
+
+class CommentSchema(Schema):
+    analysis_id: int
+    text: str
+
+class CommentOutSchema(Schema):
+    id: int
+    username: str
+    text: str
+    created_at: str
+
+@api.post("/comments", auth=django_auth, response=CommentOutSchema)
+def create_comment(request, payload: CommentSchema):
+    """Create a new general comment on a saved analysis."""
+    analysis = get_object_or_404(SavedAnalysis, id=payload.analysis_id)
+    comment = GeneralComment.objects.create(
+        analysis=analysis,
+        user=request.user,
+        text=payload.text
+    )
+    # Format created_at to a human readable format
+    return CommentOutSchema(
+        id=comment.id,
+        username=comment.user.username,
+        text=comment.text,
+        created_at=comment.created_at.strftime("%b %d, %Y, %H:%M")
+    )
