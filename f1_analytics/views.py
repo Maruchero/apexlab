@@ -78,6 +78,7 @@ def analysis_detail(request, analysis_id):
     meeting_name = "F1 Grand Prix"
     circuit_name = "F1 Circuit"
     country_flag = None
+    year = ""
     try:
         session_info = fetch_session_details(analysis.session_key)
         if session_info:
@@ -91,6 +92,7 @@ def analysis_detail(request, analysis_id):
                     meeting_name = meeting_info.get("meeting_name", "F1 Grand Prix")
                     circuit_name = meeting_info.get("circuit_short_name", "F1 Circuit")
                     country_flag = meeting_info.get("country_flag")
+                    year = meeting_info.get("year", "")
     except Exception:
         pass
 
@@ -108,6 +110,7 @@ def analysis_detail(request, analysis_id):
         "meeting_name": meeting_name,
         "circuit_name": circuit_name,
         "country_flag": country_flag,
+        "year": year,
     }
     return render(request, "f1_analytics/analysis_detail.html", context)
 
