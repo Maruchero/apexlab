@@ -14,6 +14,20 @@
     <p class="text-gray-400">Loading telemetry data...</p>
 </div>
 
+<!-- Replay Controls -->
+<div id="replayControls" class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded flex items-center space-x-4 opacity-50 pointer-events-none">
+    <button id="playPauseBtn" class="w-32 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded transition-colors duration-200 flex items-center space-x-2 justify-center">
+        <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <span id="playPauseText">Play</span>
+    </button>
+    <div class="flex-grow flex items-center space-x-3">
+        <span id="currentTimeLabel" class="text-gray-300 font-mono text-sm select-none">0.00s</span>
+        <input id="replaySlider" type="range" min="0" max="100" step="0.05" value="0" class="flex-grow h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
+        <span id="maxTimeLabel" class="text-gray-300 font-mono text-sm select-none">0.00s</span>
+    </div>
+</div>
+
 <div class="mb-8">
     <h2 class="text-2xl font-bold mb-4">Timeline & Annotations</h2>
     <div class="space-y-3">
@@ -154,11 +168,129 @@ document.addEventListener('DOMContentLoaded', async function() {
             margin: { t: 20, l: 60, r: 30, b: 40 },
             plot_bgcolor: '#111827',
             paper_bgcolor: '#1F2937',
-            font: { color: '#F3F4F6' }
+            font: { color: '#F3F4F6' },
+            shapes: [{
+                type: 'line',
+                xref: 'x',
+                yref: 'paper',
+                x0: 0,
+                y0: 0,
+                x1: 0,
+                y1: 1,
+                line: {
+                    color: '#F59E0B',
+                    width: 2,
+                    dash: 'solid'
+                }
+            }]
         };
         
         container.innerHTML = '';
         Plotly.newPlot('chartsContainer', data, layout, { responsive: true, displayModeBar: false });
+
+        // --- Replay Controls Logic ---
+        const replayControls = document.getElementById('replayControls');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        const playPauseText = document.getElementById('playPauseText');
+        const replaySlider = document.getElementById('replaySlider');
+        const currentTimeLabel = document.getElementById('currentTimeLabel');
+        const maxTimeLabel = document.getElementById('maxTimeLabel');
+
+        const maxDuration = Math.max(
+            d1Elapsed.length ? d1Elapsed[d1Elapsed.length - 1] : 0,
+            d2Elapsed.length ? d2Elapsed[d2Elapsed.length - 1] : 0
+        );
+
+        replaySlider.max = maxDuration;
+        maxTimeLabel.textContent = maxDuration.toFixed(2) + 's';
+        replayControls.classList.remove('opacity-50', 'pointer-events-none');
+
+        let currentTimestamp = 0;
+        let playbackInterval = null;
+
+        function updateReplay(timestamp, triggerSliderUpdate = true) {
+            currentTimestamp = Math.max(0, Math.min(timestamp, maxDuration));
+            
+            currentTimeLabel.textContent = currentTimestamp.toFixed(2) + 's';
+            if (triggerSliderUpdate) {
+                replaySlider.value = currentTimestamp;
+            }
+
+            const update = {
+                shapes: [{
+                    type: 'line',
+                    xref: 'x',
+                    yref: 'paper',
+                    x0: currentTimestamp,
+                    y0: 0,
+                    x1: currentTimestamp,
+                    y1: 1,
+                    line: {
+                        color: '#F59E0B',
+                        width: 2,
+                        dash: 'solid'
+                    }
+                }]
+            };
+            Plotly.relayout('chartsContainer', update);
+        }
+
+        function play() {
+            if (playbackInterval) return;
+            
+            if (currentTimestamp >= maxDuration) {
+                updateReplay(0);
+            }
+
+            const step = 0.05; // seconds to advance per tick
+            const intervalTime = 50; // milliseconds per tick (real-time: 50ms interval advances 0.05s)
+            
+            playbackInterval = setInterval(() => {
+                let nextTime = currentTimestamp + step;
+                if (nextTime >= maxDuration) {
+                    updateReplay(maxDuration);
+                    pause();
+                } else {
+                    updateReplay(nextTime);
+                }
+            }, intervalTime);
+
+            // Transition button styles & text to Pause state
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+            playPauseText.textContent = 'Pause';
+            playPauseBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+            playPauseBtn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+        }
+
+        function pause() {
+            if (playbackInterval) {
+                clearInterval(playbackInterval);
+                playbackInterval = null;
+            }
+            // Transition button styles & text to Play state
+            pauseIcon.classList.add('hidden');
+            playIcon.classList.remove('hidden');
+            playPauseText.textContent = 'Play';
+            playPauseBtn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+            playPauseBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (playbackInterval) {
+                pause();
+            } else {
+                play();
+            }
+        });
+
+        replaySlider.addEventListener('input', (e) => {
+            pause();
+            updateReplay(parseFloat(e.target.value), false);
+        });
+
     } catch (error) {
         console.error('Error fetching telemetry:', error);
         container.innerHTML = '<p class="text-red-500">Error loading telemetry data. Please try again.</p>';
