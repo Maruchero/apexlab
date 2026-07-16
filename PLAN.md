@@ -35,7 +35,11 @@
 **Goal:** Create a Python utility module to cleanly fetch data from OpenF1.
 * **Step 3.1:** Create `openf1_client.py`.
 * **Step 3.2:** Write functions to fetch: Years, Meetings (races in a year), Sessions (FP1, Qualy, Race in a meeting), Drivers (in a session).
-* **Step 3.3:** Write a function to fetch Telemetry for a specific `session_key`, `driver_number`, and `lap_number`. Ensure it returns lists of `time`, `speed`, `rpm`, `throttle`, `brake`, `gear`.
+* **Step 3.3:** Write `fetch_telemetry(session_key, driver_number, lap_number)` which:
+    1. Fetches lap info from `/laps` (sector durations, intermediate speeds, `date_start`, `lap_duration`, segment flags).
+    2. Uses `date_start` and `lap_duration` to compute a time window, then fetches `/car_data` with `date>=` / `date<=` filters (URL built manually to avoid `requests` encoding `>=`/`<=` in param keys).
+    3. Returns a dict with `lap` (lap-level info) and parallel arrays: `date`, `speed`, `rpm`, `throttle`, `brake`, `gear`, `drs`.
+    * **Note:** The OpenF1 API has no `/telemetry` endpoint — data comes from `/laps` + `/car_data`.
 * **Step 3.4:** Write unit tests or a simple management command to verify API responses.
 
 ## 🎛️ Phase 4: Frontend UI & Session Selector
@@ -47,11 +51,15 @@
 ## 📈 Phase 5: Telemetry Dashboard & Plotly Rendering
 **Goal:** Render the multi-line F1 telemetry data.
 * **Step 5.1:** Upon submitting the selection form, fetch the raw telemetry arrays for both drivers from the Django backend.
-* **Step 5.2:** Initialize Plotly on the frontend with 3 stacked subplots sharing the same X-axis (Time or Distance).
+* **Step 5.2:** Initialize Plotly on the frontend with 3 stacked subplots sharing the same X-axis (elapsed lap time in seconds).
     * Top: Speed (km/h)
-    * Middle: Throttle (%) & Brake (boolean/pressure)
-    * Bottom: Gear & RPM
+    * Middle: Throttle (%)
+    * Bottom: Brake (%)
+    * X-axis: Each driver's timestamps are converted to elapsed seconds from their first data point, so both traces start at 0s.
+    * Y-axis labels: Explicit title objects with font color and standoff for visibility on dark backgrounds.
+    * Hover: Custom `hovertemplate` showing values with units (km/h, %).
 * **Step 5.3:** Ensure hovermode is set to `x unified` so hovering over one chart shows data for all subplots at that timestamp.
+* **Step 5.4:** Chart config: legend hidden (`showlegend: false`), Plotly modebar hidden (`displayModeBar: false`), container overflow managed, plot background darker than paper background for contrast, reduced top margin.
 
 ## ⏯️ Phase 6: Replay System & Timeline Synchronization
 **Goal:** Add playback controls that sweep across the Plotly charts.
