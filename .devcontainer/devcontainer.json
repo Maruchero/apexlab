@@ -4,6 +4,9 @@
     "dockerfile": "Dockerfile",
     "context": ".."
   },
+  "mounts": [
+    "source=${localWorkspaceFolder}/,target=/workspace,type=bind,consistency=cached"
+  ],
   "workspaceFolder": "/workspace",
   "forwardPorts": [8000],
   "settings": {
