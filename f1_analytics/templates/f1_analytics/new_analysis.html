@@ -8,7 +8,7 @@
     <p class="text-gray-400">Select session and drivers to compare telemetry</p>
 </div>
 
-<form id="analysisForm" method="POST" class="max-w-2xl">
+<form id="analysisForm" method="POST" class="w-full">
     {% csrf_token %}
     
     <div class="mb-6">
@@ -18,23 +18,21 @@
                required>
     </div>
 
-    <!-- Custom Select: Year -->
-    <div class="mb-6">
-        <label class="block text-sm font-semibold mb-2">Year</label>
-        <div class="relative custom-select-wrapper" id="year-wrapper">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+        <!-- Custom Select: Year -->
+        <div class="relative custom-select-wrapper md:col-span-2" id="year-wrapper">
+            <label class="block text-sm font-semibold mb-2 text-gray-300">Year</label>
             <input type="hidden" id="year" name="year" required>
             <button type="button" id="year-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between transition-colors">
-                <span id="year-selected-text" class="flex items-center space-x-2">-- Select a year --</span>
+                <span id="year-selected-text" class="flex items-center space-x-2">-- Year --</span>
                 <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
             <div id="year-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
         </div>
-    </div>
 
-    <!-- Custom Select: Meeting -->
-    <div class="mb-6">
-        <label class="block text-sm font-semibold mb-2">Meeting (Race)</label>
-        <div class="relative custom-select-wrapper" id="meeting-wrapper">
+        <!-- Custom Select: Meeting -->
+        <div class="relative custom-select-wrapper md:col-span-6" id="meeting-wrapper">
+            <label class="block text-sm font-semibold mb-2 text-gray-300">Meeting (Race)</label>
             <input type="hidden" id="meeting" name="meeting" required>
             <button type="button" id="meeting-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
                 <span id="meeting-selected-text" class="flex items-center space-x-2">-- Select a meeting --</span>
@@ -42,12 +40,10 @@
             </button>
             <div id="meeting-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
         </div>
-    </div>
 
-    <!-- Custom Select: Session -->
-    <div class="mb-6">
-        <label class="block text-sm font-semibold mb-2">Session</label>
-        <div class="relative custom-select-wrapper" id="session-wrapper">
+        <!-- Custom Select: Session -->
+        <div class="relative custom-select-wrapper md:col-span-4" id="session-wrapper">
+            <label class="block text-sm font-semibold mb-2 text-gray-300">Session</label>
             <input type="hidden" id="session" name="session" required>
             <button type="button" id="session-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
                 <span id="session-selected-text" class="flex items-center space-x-2">-- Select a session --</span>
@@ -57,44 +53,59 @@
         </div>
     </div>
 
-    <!-- Custom Select: Driver 1 -->
-    <div class="mb-6">
-        <label class="block text-sm font-semibold mb-2">Driver 1</label>
-        <div class="relative custom-select-wrapper" id="driver1-wrapper">
-            <input type="hidden" id="driver1" name="driver_1" required>
-            <button type="button" id="driver1-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
-                <span id="driver1-selected-text" class="flex items-center space-x-2">-- Select driver 1 --</span>
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <div id="driver1-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Driver 1 Column -->
+        <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 shadow-inner">
+            <h3 class="text-xl font-bold mb-4 text-white border-b border-gray-700 pb-2">Driver 1</h3>
+            <div class="mb-4">
+                <label class="block text-sm font-semibold mb-2 text-gray-300">Select Driver</label>
+                <div class="relative custom-select-wrapper" id="driver1-wrapper">
+                    <input type="hidden" id="driver1" name="driver_1" required>
+                    <button type="button" id="driver1-btn" class="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
+                        <span id="driver1-selected-text" class="flex items-center space-x-2">-- Select driver 1 --</span>
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="driver1-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
+                </div>
+            </div>
+            
+            <div id="lapsContainer1" class="hidden mt-6">
+                <h4 class="text-sm font-semibold mb-3 text-gray-300 flex justify-between">
+                    <span>Select Lap</span>
+                    <span class="text-xs font-normal text-gray-500">S1 | S2 | S3</span>
+                </h4>
+                <input type="hidden" id="lap1" name="lap_number_1" required>
+                <div id="lapsList1" class="max-h-80 overflow-y-auto bg-gray-900 rounded-lg border border-gray-700 divide-y divide-gray-800 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-900">
+                    <!-- Lap items -->
+                </div>
+            </div>
         </div>
-    </div>
 
-    <!-- Custom Select: Driver 2 -->
-    <div class="mb-6">
-        <label class="block text-sm font-semibold mb-2">Driver 2</label>
-        <div class="relative custom-select-wrapper" id="driver2-wrapper">
-            <input type="hidden" id="driver2" name="driver_2" required>
-            <button type="button" id="driver2-btn" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
-                <span id="driver2-selected-text" class="flex items-center space-x-2">-- Select driver 2 --</span>
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-            <div id="driver2-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
-        </div>
-    </div>
-
-    <div class="mb-6 grid grid-cols-2 gap-4">
-        <div>
-            <label for="lap1" class="block text-sm font-semibold mb-2">Driver 1 Lap</label>
-            <input type="number" id="lap1" name="lap_number_1" value="1" min="1" 
-                   class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
-                   required>
-        </div>
-        <div>
-            <label for="lap2" class="block text-sm font-semibold mb-2">Driver 2 Lap</label>
-            <input type="number" id="lap2" name="lap_number_2" value="1" min="1" 
-                   class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500"
-                   required>
+        <!-- Driver 2 Column -->
+        <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 shadow-inner">
+            <h3 class="text-xl font-bold mb-4 text-white border-b border-gray-700 pb-2">Driver 2</h3>
+            <div class="mb-4">
+                <label class="block text-sm font-semibold mb-2 text-gray-300">Select Driver</label>
+                <div class="relative custom-select-wrapper" id="driver2-wrapper">
+                    <input type="hidden" id="driver2" name="driver_2" required>
+                    <button type="button" id="driver2-btn" class="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded text-gray-100 focus:outline-none focus:border-blue-500 flex items-center justify-between cursor-not-allowed opacity-50 transition-colors" disabled>
+                        <span id="driver2-selected-text" class="flex items-center space-x-2">-- Select driver 2 --</span>
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="driver2-options" class="absolute z-20 w-full mt-1 bg-gray-900 border border-gray-700 rounded shadow-lg hidden max-h-60 overflow-y-auto"></div>
+                </div>
+            </div>
+            
+            <div id="lapsContainer2" class="hidden mt-6">
+                <h4 class="text-sm font-semibold mb-3 text-gray-300 flex justify-between">
+                    <span>Select Lap</span>
+                    <span class="text-xs font-normal text-gray-500">S1 | S2 | S3</span>
+                </h4>
+                <input type="hidden" id="lap2" name="lap_number_2" required>
+                <div id="lapsList2" class="max-h-80 overflow-y-auto bg-gray-900 rounded-lg border border-gray-700 divide-y divide-gray-800 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-900">
+                    <!-- Lap items -->
+                </div>
+            </div>
         </div>
     </div>
 
@@ -227,6 +238,89 @@ function generateAutoTitle() {
 document.getElementById('lap1').addEventListener('input', generateAutoTitle);
 document.getElementById('lap2').addEventListener('input', generateAutoTitle);
 
+// -- Laps Fetching Logic --
+async function fetchLaps(sessionKey, driverNumber, containerEl, listEl, inputEl) {
+    listEl.innerHTML = '<div class="p-4 text-center text-gray-500">Loading laps...</div>';
+    containerEl.classList.remove('hidden');
+    inputEl.value = ''; // reset
+
+    try {
+        const res = await fetch(API_BASE + `laps/${sessionKey}/${driverNumber}`);
+        if (!res.ok) throw new Error("Failed to fetch laps");
+        const laps = await res.json();
+        
+        listEl.innerHTML = '';
+        if (laps.length === 0) {
+            listEl.innerHTML = '<div class="p-4 text-center text-gray-500">No laps found.</div>';
+            return;
+        }
+
+        laps.forEach(lap => {
+            const div = document.createElement('div');
+            div.className = 'lap-item p-3 hover:bg-gray-800 cursor-pointer transition-colors duration-150 flex items-center justify-between group';
+            
+            const formatTime = (sec) => {
+                if (!sec) return '--.---';
+                return sec.toFixed(3);
+            };
+
+            const formatMinSec = (sec) => {
+                if (!sec) return '-:--.---';
+                const m = Math.floor(sec / 60);
+                const s = (sec % 60).toFixed(3).padStart(6, '0');
+                return `${m}:${s}`;
+            };
+
+            const getSectorColorClass = (segments) => {
+                if (!segments || segments.length === 0) return 'text-gray-500';
+                if (segments.includes(2051)) return 'text-purple-400 font-bold';
+                if (segments.includes(2049)) return 'text-green-400 font-semibold';
+                if (segments.includes(2048)) return 'text-yellow-400';
+                if (segments.includes(2064)) return 'text-blue-400';
+                return 'text-gray-400';
+            };
+
+            const s1Color = getSectorColorClass(lap.segments_sector_1);
+            const s2Color = getSectorColorClass(lap.segments_sector_2);
+            const s3Color = getSectorColorClass(lap.segments_sector_3);
+
+            const durationStr = formatMinSec(lap.lap_duration);
+            const isPitStr = lap.is_pit_out_lap ? '<span class="text-xs bg-blue-900/50 text-blue-300 px-1.5 py-0.5 rounded border border-blue-700/50 ml-2">OUT</span>' : '';
+
+            div.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <span class="w-8 text-center font-bold text-gray-300 bg-gray-800 rounded py-1 border border-gray-700 group-hover:bg-blue-900 group-hover:border-blue-700 transition-colors">L${lap.lap_number}</span>
+                    <span class="font-mono text-gray-200 text-sm font-semibold">${durationStr}</span>
+                    ${isPitStr}
+                </div>
+                <div class="flex space-x-3 text-xs font-mono">
+                    <span class="${s1Color} w-12 text-right" title="Sector 1">${formatTime(lap.duration_sector_1)}</span>
+                    <span class="${s2Color} w-12 text-right" title="Sector 2">${formatTime(lap.duration_sector_2)}</span>
+                    <span class="${s3Color} w-12 text-right" title="Sector 3">${formatTime(lap.duration_sector_3)}</span>
+                </div>
+            `;
+
+            div.addEventListener('click', () => {
+                Array.from(listEl.children).forEach(child => {
+                    child.classList.remove('bg-blue-900/30', 'border-l-4', 'border-blue-500');
+                    child.classList.add('border-l-4', 'border-l-transparent');
+                });
+                div.classList.remove('border-l-transparent');
+                div.classList.add('bg-blue-900/30', 'border-blue-500');
+                
+                inputEl.value = lap.lap_number;
+                inputEl.dispatchEvent(new Event('input')); // trigger auto title
+            });
+            
+            div.classList.add('border-l-4', 'border-l-transparent');
+            listEl.appendChild(div);
+        });
+    } catch (e) {
+        console.error(e);
+        listEl.innerHTML = '<div class="p-4 text-center text-red-500">Error loading laps.</div>';
+    }
+}
+
 // -- Fetch and Populate Logic --
 
 async function loadYears() {
@@ -344,8 +438,12 @@ document.getElementById('session').addEventListener('change', async function() {
             `;
         };
 
-        populateCustomDropdown('driver1', items, renderDriver, generateAutoTitle);
-        populateCustomDropdown('driver2', items, renderDriver, generateAutoTitle);
+        populateCustomDropdown('driver1', items, renderDriver, (item) => {
+            fetchLaps(session_key, item.value, document.getElementById('lapsContainer1'), document.getElementById('lapsList1'), document.getElementById('lap1'));
+        });
+        populateCustomDropdown('driver2', items, renderDriver, (item) => {
+            fetchLaps(session_key, item.value, document.getElementById('lapsContainer2'), document.getElementById('lapsList2'), document.getElementById('lap2'));
+        });
 
     } catch (error) {
         console.error('Error loading drivers:', error);

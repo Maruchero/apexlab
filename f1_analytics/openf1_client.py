@@ -91,6 +91,19 @@ def fetch_drivers(session_key: str) -> List[Dict]:
         logger.error(f"Error fetching drivers: {e}")
         return []
 
+def fetch_laps(session_key: str, driver_number: int) -> List[Dict]:
+    """Fetch all laps for a driver in a session."""
+    try:
+        params = {'session_key': session_key, 'driver_number': driver_number}
+        response = requests.get(f"{BASE_URL}/laps", params=params)
+        response.raise_for_status()
+        laps = response.json()
+        logger.info(f"Fetched {len(laps)} laps for driver {driver_number}")
+        return laps
+    except requests.RequestException as e:
+        logger.error(f"Error fetching laps: {e}")
+        return []
+
 def fetch_telemetry(session_key: str, driver_number: int, lap_number: int) -> Dict:
     """Fetch lap data and car telemetry for a specific driver and lap.
 

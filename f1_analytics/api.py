@@ -5,6 +5,7 @@ from .openf1_client import (
     fetch_meetings,
     fetch_sessions,
     fetch_drivers,
+    fetch_laps,
     fetch_telemetry,
 )
 
@@ -31,6 +32,17 @@ class DriverSchema(Schema):
     name_acronym: Optional[str] = None
     headshot_url: Optional[str] = None
     team_colour: Optional[str] = None
+
+class LapSchema(Schema):
+    lap_number: int
+    lap_duration: Optional[float] = None
+    duration_sector_1: Optional[float] = None
+    duration_sector_2: Optional[float] = None
+    duration_sector_3: Optional[float] = None
+    segments_sector_1: Optional[List[Optional[int]]] = None
+    segments_sector_2: Optional[List[Optional[int]]] = None
+    segments_sector_3: Optional[List[Optional[int]]] = None
+    is_pit_out_lap: Optional[bool] = None
 
 @api.get("/years", response=List[int])
 def get_years(request):
@@ -69,6 +81,21 @@ def get_drivers(request, session_key: str):
         headshot_url=d.get('headshot_url'),
         team_colour=d.get('team_colour')
     ) for d in drivers]
+
+@api.get("/laps/{str:session_key}/{int:driver_number}", response=List[LapSchema])
+def get_laps(request, session_key: str, driver_number: int):
+    laps = fetch_laps(session_key, driver_number)
+    return [LapSchema(
+        lap_number=l.get('lap_number'),
+        lap_duration=l.get('lap_duration'),
+        duration_sector_1=l.get('duration_sector_1'),
+        duration_sector_2=l.get('duration_sector_2'),
+        duration_sector_3=l.get('duration_sector_3'),
+        segments_sector_1=l.get('segments_sector_1'),
+        segments_sector_2=l.get('segments_sector_2'),
+        segments_sector_3=l.get('segments_sector_3'),
+        is_pit_out_lap=l.get('is_pit_out_lap')
+    ) for l in laps if l.get('lap_number') is not None]
 
 @api.get("/telemetry/{str:session_key}/{int:driver_1}/{int:lap_number_1}/{int:driver_2}/{int:lap_number_2}", response=Dict[str, Any])
 def get_telemetry(request, session_key: str, driver_1: int, lap_number_1: int, driver_2: int, lap_number_2: int):
