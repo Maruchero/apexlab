@@ -62,62 +62,97 @@ def fetch_drivers(session_key: str) -> List[Dict]:
         return []
 
 def fetch_telemetry(session_key: str, driver_number: int, lap_number: int) -> Dict:
-    """Fetch telemetry data for a specific driver and lap."""
+    """Fetch lap data and car telemetry for a specific driver and lap.
+
+    1. Fetches the lap info from /laps (sector times, speeds, duration).
+    2. Uses the lap's date_start and lap_duration to build a time window.
+    3. Fetches /car_data filtered to that time window for detailed telemetry.
+    """
     try:
-        telemetry_params = {
+        # --- Step 1: Fetch lap data ---
+        lap_params = {
             'session_key': session_key,
             'driver_number': driver_number,
-            'lap_number': lap_number
+            'lap_number': lap_number,
         }
-        telemetry_response = requests.get(f"{BASE_URL}/telemetry", params=telemetry_params)
-        telemetry_response.raise_for_status()
-        telemetry_data = telemetry_response.json()
+        lap_response = requests.get(f"{BASE_URL}/laps", params=lap_params)
+        lap_response.raise_for_status()
+        laps = lap_response.json()
 
-        car_data_params = {
-            'session_key': session_key,
-            'driver_number': driver_number,
-            'lap_number': lap_number
+        if not laps:
+            logger.warning(
+                f"No lap data for driver {driver_number}, "
+                f"lap {lap_number}, session {session_key}"
+            )
+            return {}
+
+        lap = laps[0]
+
+        lap_info = {
+            'date_start': lap.get('date_start'),
+            'lap_duration': lap.get('lap_duration'),
+            'duration_sector_1': lap.get('duration_sector_1'),
+            'duration_sector_2': lap.get('duration_sector_2'),
+            'duration_sector_3': lap.get('duration_sector_3'),
+            'i1_speed': lap.get('i1_speed'),
+            'i2_speed': lap.get('i2_speed'),
+            'st_speed': lap.get('st_speed'),
+            'is_pit_out_lap': lap.get('is_pit_out_lap'),
+            'segments_sector_1': lap.get('segments_sector_1'),
+            'segments_sector_2': lap.get('segments_sector_2'),
+            'segments_sector_3': lap.get('segments_sector_3'),
         }
-        car_data_response = requests.get(f"{BASE_URL}/car_data", params=car_data_params)
-        car_data_response.raise_for_status()
-        car_data = car_data_response.json()
 
+        # --- Step 2: Fetch car_data within the lap time window ---
+        date_start = lap.get('date_start')
+        lap_duration = lap.get('lap_duration')
+
+        car_data = []
+        if date_start:
+            car_data_params = {
+                'session_key': session_key,
+                'driver_number': driver_number,
+                'date>': date_start,
+            }
+            # If we know the lap duration, compute an upper bound so we
+            # don't pull data from subsequent laps.
+            if lap_duration is not None:
+                from datetime import datetime, timedelta, timezone
+                dt_start = datetime.fromisoformat(date_start)
+                dt_end = dt_start + timedelta(seconds=lap_duration)
+                car_data_params['date<'] = dt_end.isoformat()
+
+            car_data_response = requests.get(
+                f"{BASE_URL}/car_data", params=car_data_params
+            )
+            car_data_response.raise_for_status()
+            car_data = car_data_response.json()
+
+        # --- Step 3: Build result dict ---
         result = {
-            'time': [],
+            'lap': lap_info,
+            'date': [],
             'speed': [],
             'rpm': [],
             'throttle': [],
             'brake': [],
             'gear': [],
-            'distance': []
+            'drs': [],
         }
 
-        for point in telemetry_data:
-            if point.get('time') is not None:
-                result['time'].append(point.get('time'))
-            if point.get('speed') is not None:
-                result['speed'].append(point.get('speed'))
-            if point.get('distance') is not None:
-                result['distance'].append(point.get('distance'))
-
         for point in car_data:
-            if point.get('time') is not None and point.get('time') in result['time']:
-                idx = result['time'].index(point.get('time'))
-                if idx < len(result['throttle']):
-                    result['throttle'][idx] = point.get('throttle')
-                    result['brake'][idx] = point.get('brake')
-                    result['gear'][idx] = point.get('gear')
-                    result['rpm'][idx] = point.get('rpm')
-            elif point.get('time') is not None:
-                result['time'].append(point.get('time'))
-                result['throttle'].append(point.get('throttle'))
-                result['brake'].append(point.get('brake'))
-                result['gear'].append(point.get('gear'))
-                result['rpm'].append(point.get('rpm'))
-                result['speed'].append(None)
-                result['distance'].append(None)
+            result['date'].append(point.get('date'))
+            result['speed'].append(point.get('speed'))
+            result['rpm'].append(point.get('rpm'))
+            result['throttle'].append(point.get('throttle'))
+            result['brake'].append(point.get('brake'))
+            result['gear'].append(point.get('n_gear'))
+            result['drs'].append(point.get('drs'))
 
-        logger.info(f"Fetched {len(result['time'])} telemetry points")
+        logger.info(
+            f"Fetched lap info + {len(result['date'])} car_data points "
+            f"for driver {driver_number}, lap {lap_number}"
+        )
         return result
     except requests.RequestException as e:
         logger.error(f"Error fetching telemetry: {e}")

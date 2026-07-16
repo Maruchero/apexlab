@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from .models import SavedAnalysis
 
@@ -23,7 +23,7 @@ def new_analysis(request):
         driver_2 = request.POST.get('driver_2')
         lap_number = request.POST.get('lap_number')
         
-        # Redirect to analysis page
+        # Create analysis and redirect to detail page
         analysis = SavedAnalysis.objects.create(
             creator=request.user,
             title=title or 'Untitled Analysis',
@@ -32,7 +32,7 @@ def new_analysis(request):
             driver_2=int(driver_2),
             lap_number=int(lap_number) if lap_number else 1,
         )
-        return render(request, 'f1_analytics/analysis_detail.html', {'analysis': analysis})
+        return redirect('analysis_detail', analysis_id=analysis.id)
     
     return render(request, 'f1_analytics/new_analysis.html')
 
