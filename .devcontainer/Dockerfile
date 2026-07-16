@@ -21,4 +21,4 @@ RUN groupadd -g ${GROUP_ID} vscode && \
     useradd -u ${USER_ID} -g vscode -m vscode
 USER vscode
 
-CMD ["/bin/bash"]
+ENTRYPOINT ["/bin/bash"]

@@ -9,12 +9,17 @@
   ],
   "workspaceFolder": "/workspace",
   "forwardPorts": [8000],
-  "settings": {
-    "terminal.integrated.shell.linux": "/bin/bash"
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.shell.linux": "/bin/bash"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-azuretools.vscode-docker",
+        "ms-python.black-formatter"
+      ]
+    }
   },
-  "extensions": [
-    "ms-python.python",
-    "ms-azuretools.vscode-docker"
-  ],
   "postCreateCommand": "pip install -r /workspace/requirements.txt || true"
 }

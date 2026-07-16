@@ -2,3 +2,4 @@ django
 django-ninja
 requests
 python-dotenv
+black
