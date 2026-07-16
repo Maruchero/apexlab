@@ -45,8 +45,8 @@
         <input id="replaySlider" type="range" min="0" max="100" step="0.05" value="0" class="flex-grow h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
         <span id="maxTimeLabel" class="text-gray-300 font-mono text-sm select-none">0:00.000</span>
     </div>
-    <!-- Step 8.2: Conditionally render Add Note button for authenticated users -->
-    {% if user.is_authenticated %}
+    <!-- Step 8.2: Conditionally render Add Note button only for the analysis creator -->
+    {% if user.is_authenticated and user == analysis.creator %}
     <button id="addAnnotationBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200 flex items-center space-x-2 shrink-0">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>

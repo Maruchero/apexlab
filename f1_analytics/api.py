@@ -104,6 +104,8 @@ class AnnotationOutSchema(Schema):
 def create_annotation(request, payload: AnnotationSchema):
     """Create a new telemetry annotation linked to a timestamp."""
     analysis = get_object_or_404(SavedAnalysis, id=payload.analysis_id)
+    if analysis.creator != request.user:
+        raise HttpError(403, "You are not the creator of this analysis.")
     annotation = TelemetryAnnotation.objects.create(
         analysis=analysis,
         timestamp=payload.timestamp,
