@@ -89,3 +89,44 @@ def analysis_detail(request, analysis_id):
         'circuit_name': circuit_name,
     }
     return render(request, 'f1_analytics/analysis_detail.html', context)
+
+
+# --- Authentication Views ---
+from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+
+def register_view(request):
+    """Register a new user account."""
+    if request.user.is_authenticated:
+        return redirect('index')
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('index')
+    else:
+        form = UserCreationForm()
+    return render(request, 'f1_analytics/register.html', {'form': form})
+
+
+def login_view(request):
+    """Log in an existing user."""
+    if request.user.is_authenticated:
+        return redirect('index')
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            next_url = request.GET.get('next', 'index')
+            return redirect(next_url)
+    else:
+        form = AuthenticationForm()
+    return render(request, 'f1_analytics/login.html', {'form': form})
+
+
+def logout_view(request):
+    """Log out the current user."""
+    logout(request)
+    return redirect('index')

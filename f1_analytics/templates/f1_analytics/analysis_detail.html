@@ -11,10 +11,25 @@
 </div>
 
 <!-- Active Annotation Banner -->
-<div id="activeAnnotationBox" class="mb-4 p-4 bg-gray-800 border border-gray-700 rounded min-h-[64px] flex items-center transition-all duration-200 opacity-40">
+<div id="activeAnnotationBox" class="mb-4 p-4 bg-gray-800 border border-gray-700 rounded min-h-[64px] flex items-center justify-between transition-all duration-200 opacity-40">
     <div class="flex items-start space-x-3">
         <span class="text-amber-500 font-mono font-bold shrink-0" id="activeAnnotationTime">--:--.---</span>
         <p class="text-gray-200 text-lg font-medium" id="activeAnnotationText">No annotation at this point in the lap.</p>
+    </div>
+    <!-- Step 8.4: Actions (Edit/Delete) container -->
+    <div id="activeAnnotationActions" class="flex items-center space-x-2 hidden">
+        <button id="editAnnotationBtn" title="Edit Note" class="p-2 hover:bg-gray-700 text-blue-400 rounded transition-colors duration-200">
+            <!-- Pencil icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+            </svg>
+        </button>
+        <button id="deleteAnnotationBtn" title="Delete Note" class="p-2 hover:bg-gray-700 text-red-400 rounded transition-colors duration-200">
+            <!-- Trash icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+        </button>
     </div>
 </div>
 
@@ -30,13 +45,15 @@
         <input id="replaySlider" type="range" min="0" max="100" step="0.05" value="0" class="flex-grow h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
         <span id="maxTimeLabel" class="text-gray-300 font-mono text-sm select-none">0:00.000</span>
     </div>
-    <!-- Step 7.1: Add Note button -->
+    <!-- Step 8.2: Conditionally render Add Note button for authenticated users -->
+    {% if user.is_authenticated %}
     <button id="addAnnotationBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-colors duration-200 flex items-center space-x-2 shrink-0">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
         </svg>
         <span>Add Note</span>
     </button>
+    {% endif %}
 </div>
 
 <div id="chartsContainer" class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded" style="height: 800px; overflow: hidden; box-sizing: border-box;">
@@ -46,7 +63,7 @@
 <!-- Step 7.2: Add Annotation Modal -->
 <div id="annotationModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center hidden z-50">
     <div class="bg-gray-800 border border-gray-700 p-6 rounded-lg w-full max-w-md shadow-2xl mx-4">
-        <h3 class="text-xl font-bold mb-4 text-white">Add Note at <span id="modalTimestamp" class="text-amber-500 font-mono">0:00.000</span></h3>
+        <h3 id="modalTitle" class="text-xl font-bold mb-4 text-white">Add Note at <span id="modalTimestamp" class="text-amber-500 font-mono">0:00.000</span></h3>
         <form id="annotationForm">
             <input type="hidden" id="modalTimestampInput" name="timestamp">
             <div class="mb-4">
@@ -391,9 +408,13 @@ document.addEventListener('DOMContentLoaded', async function() {
         const annotationModal = document.getElementById('annotationModal');
         const closeModalBtn = document.getElementById('closeModalBtn');
         const annotationForm = document.getElementById('annotationForm');
+        const modalTitle = document.getElementById('modalTitle');
         const modalTimestamp = document.getElementById('modalTimestamp');
         const modalTimestampInput = document.getElementById('modalTimestampInput');
         const noteTextarea = document.getElementById('noteText');
+        const currentUsername = '{{ user.username|escapejs }}';
+
+        let editingAnnotationId = null;
 
         // Helper to get CSRF token
         function getCookie(name) {
@@ -411,21 +432,47 @@ document.addEventListener('DOMContentLoaded', async function() {
             return cookieValue;
         }
 
-        // Open modal
-        addAnnotationBtn.addEventListener('click', () => {
-            pause(); // Pause playback when adding note
-            
-            modalTimestamp.textContent = formatTime(currentTimestamp);
-            modalTimestampInput.value = currentTimestamp.toFixed(2);
-            
-            annotationModal.classList.remove('hidden');
-            noteTextarea.focus();
-        });
+        // Rebuild Plotly shapes from local annotations list
+        function rebuildAnnotationShapes() {
+            annotationShapes.length = 0;
+            existingAnnotations.forEach(ann => {
+                annotationShapes.push({
+                    type: 'line',
+                    xref: 'x',
+                    yref: 'paper',
+                    x0: ann.timestamp,
+                    y0: 0,
+                    x1: ann.timestamp,
+                    y1: 1,
+                    line: {
+                        color: '#9CA3AF',
+                        width: 1.5,
+                        dash: 'dash'
+                    }
+                });
+            });
+        }
+
+        // Open modal for creation
+        if (addAnnotationBtn) {
+            addAnnotationBtn.addEventListener('click', () => {
+                pause(); // Pause playback when adding note
+                editingAnnotationId = null;
+                modalTitle.childNodes[0].textContent = "Add Note at ";
+                
+                modalTimestamp.textContent = formatTime(currentTimestamp);
+                modalTimestampInput.value = currentTimestamp.toFixed(2);
+                
+                annotationModal.classList.remove('hidden');
+                noteTextarea.focus();
+            });
+        }
 
         // Close modal helper
         function hideModal() {
             annotationModal.classList.add('hidden');
             noteTextarea.value = '';
+            editingAnnotationId = null;
         }
 
         closeModalBtn.addEventListener('click', hideModal);
@@ -444,11 +491,15 @@ document.addEventListener('DOMContentLoaded', async function() {
             }
         });
 
+        // Current active annotation instance
+        let currentActiveAnn = null;
+
         // Helper to update active annotation box
         function updateActiveAnnotation(timestamp) {
             const activeBox = document.getElementById('activeAnnotationBox');
             const activeTime = document.getElementById('activeAnnotationTime');
             const activeText = document.getElementById('activeAnnotationText');
+            const activeActions = document.getElementById('activeAnnotationActions');
 
             let activeAnn = null;
             for (let i = 0; i < existingAnnotations.length; i++) {
@@ -459,13 +510,23 @@ document.addEventListener('DOMContentLoaded', async function() {
                 }
             }
 
+            currentActiveAnn = activeAnn;
+
             if (activeAnn) {
                 activeTime.textContent = formatTime(activeAnn.timestamp);
                 activeText.textContent = activeAnn.note_text;
                 activeBox.classList.remove('opacity-40');
+                
+                // Show Edit/Delete only if logged-in user is the creator
+                if (activeAnn.created_by === currentUsername) {
+                    activeActions.classList.remove('hidden');
+                } else {
+                    activeActions.classList.add('hidden');
+                }
             } else {
                 activeTime.textContent = '--:--.---';
                 activeText.textContent = 'No annotation at this point in the lap.';
+                activeActions.classList.add('hidden');
                 activeBox.classList.add('opacity-40');
             }
         }
@@ -473,7 +534,66 @@ document.addEventListener('DOMContentLoaded', async function() {
         // Set initial state of the active annotation box
         updateActiveAnnotation(0);
 
-        // Form submit
+        // Edit active annotation action
+        const editAnnotationBtn = document.getElementById('editAnnotationBtn');
+        if (editAnnotationBtn) {
+            editAnnotationBtn.addEventListener('click', () => {
+                if (!currentActiveAnn) return;
+                pause();
+                
+                editingAnnotationId = currentActiveAnn.id;
+                modalTitle.childNodes[0].textContent = "Edit Note at ";
+                
+                modalTimestamp.textContent = formatTime(currentActiveAnn.timestamp);
+                modalTimestampInput.value = currentActiveAnn.timestamp.toFixed(2);
+                noteTextarea.value = currentActiveAnn.note_text;
+                
+                annotationModal.classList.remove('hidden');
+                noteTextarea.focus();
+            });
+        }
+
+        // Delete active annotation action
+        const deleteAnnotationBtn = document.getElementById('deleteAnnotationBtn');
+        if (deleteAnnotationBtn) {
+            deleteAnnotationBtn.addEventListener('click', async () => {
+                if (!currentActiveAnn) return;
+                pause();
+
+                if (!confirm("Are you sure you want to delete this annotation?")) {
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`/api/annotations/${currentActiveAnn.id}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'X-CSRFToken': getCookie('csrftoken')
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to delete annotation');
+                    }
+
+                    // Remove from local list
+                    const idx = existingAnnotations.findIndex(a => a.id === currentActiveAnn.id);
+                    if (idx !== -1) {
+                        existingAnnotations.splice(idx, 1);
+                    }
+
+                    // Rebuild and update shapes
+                    rebuildAnnotationShapes();
+                    updateReplay(currentTimestamp);
+
+                } catch (err) {
+                    console.error(err);
+                    alert('Error deleting annotation: ' + err.message);
+                }
+            });
+        }
+
+        // Form submit (handles both Create and Edit)
         annotationForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const timestampVal = parseFloat(modalTimestampInput.value);
@@ -482,46 +602,55 @@ document.addEventListener('DOMContentLoaded', async function() {
             if (!textVal) return;
 
             try {
-                const response = await fetch('/api/annotations', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': getCookie('csrftoken')
-                    },
-                    body: JSON.stringify({
-                        analysis_id: {{ analysis.id }},
-                        timestamp: timestampVal,
-                        note_text: textVal
-                    })
-                });
+                let response;
+                if (editingAnnotationId) {
+                    // PUT / UPDATE mode
+                    response = await fetch(`/api/annotations/${editingAnnotationId}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCookie('csrftoken')
+                        },
+                        body: JSON.stringify({
+                            note_text: textVal
+                        })
+                    });
+                } else {
+                    // POST / CREATE mode
+                    response = await fetch('/api/annotations', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCookie('csrftoken')
+                        },
+                        body: JSON.stringify({
+                            analysis_id: {{ analysis.id }},
+                            timestamp: timestampVal,
+                            note_text: textVal
+                        })
+                    });
+                }
 
                 if (!response.ok) {
                     throw new Error('Failed to save annotation');
                 }
 
-                const newAnn = await response.json();
+                const savedAnn = await response.json();
                 
-                // Add the dashed line shape to Plotly
-                annotationShapes.push({
-                    type: 'line',
-                    xref: 'x',
-                    yref: 'paper',
-                    x0: newAnn.timestamp,
-                    y0: 0,
-                    x1: newAnn.timestamp,
-                    y1: 1,
-                    line: {
-                        color: '#9CA3AF',
-                        width: 1.5,
-                        dash: 'dash'
+                if (editingAnnotationId) {
+                    // Update note text in local list
+                    const idx = existingAnnotations.findIndex(a => a.id === savedAnn.id);
+                    if (idx !== -1) {
+                        existingAnnotations[idx].note_text = savedAnn.note_text;
                     }
-                });
+                } else {
+                    // Add new note to local list
+                    existingAnnotations.push(savedAnn);
+                    existingAnnotations.sort((a, b) => a.timestamp - b.timestamp);
+                }
 
-                // Add to local array and keep sorted
-                existingAnnotations.push(newAnn);
-                existingAnnotations.sort((a, b) => a.timestamp - b.timestamp);
-
-                // Re-render layout shapes & active banner
+                // Rebuild and update
+                rebuildAnnotationShapes();
                 updateReplay(currentTimestamp);
 
                 // Hide modal
