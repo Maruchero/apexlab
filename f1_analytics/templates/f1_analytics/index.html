@@ -16,8 +16,9 @@
 </div>
 {% else %}
 <div class="mb-8 p-4 bg-gray-800 border border-gray-700 rounded">
-    <p class="text-gray-300"><a href="/admin/login/" class="text-blue-400 hover:text-blue-300">Login</a> to create new
-        analyses and add annotations.</p>
+    <p class="text-gray-300"><a href="{% url 'login' %}" class="text-blue-400 hover:text-blue-300">
+        Login</a> to create new analyses and add annotations.
+    </p>
 </div>
 {% endif %}
 

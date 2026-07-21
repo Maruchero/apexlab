@@ -7,12 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}ApexLab - F1 Telemetry & Annotation Portal{% endblock %}</title>
     <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdn.plot.ly/plotly-3.7.0.min.js" charset="utf-8"></script>
     {% block extra_css %}{% endblock %}
 </head>
 
-<body class="bg-gray-900 text-gray-100">
+<body class="bg-gray-900 text-gray-100 flex flex-col min-h-screen">
     <nav class="bg-gray-800 border-b border-gray-700">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
             <a href="{% url 'index' %}" class="text-2xl font-bold text-blue-400">ApexLab</a>
@@ -29,11 +29,11 @@
         </div>
     </nav>
 
-    <main class="max-w-7xl mx-auto px-4 py-8">
+    <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="bg-gray-800 border-t border-gray-700 mt-12 py-6">
+    <footer class="bg-gray-800 border-t border-gray-700 mt-auto py-6">
         <div class="max-w-7xl mx-auto px-4 text-center text-gray-400">
             <p>ApexLab © 2026 - F1 Telemetry & Annotation Portal</p>
         </div>
