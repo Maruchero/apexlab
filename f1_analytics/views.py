@@ -9,6 +9,12 @@ from .openf1_client import fetch_drivers, fetch_session_details, fetch_meeting_d
 def index(request):
     """Homepage - shows recent analyses."""
     recent_analyses = SavedAnalysis.objects.all().order_by("-created_at")[:10]
+    
+    for analysis in recent_analyses:
+        analysis.has_upvoted = False
+        if request.user.is_authenticated:
+            analysis.has_upvoted = analysis.upvotes.filter(id=request.user.id).exists()
+
     context = {
         "recent_analyses": recent_analyses,
     }
@@ -96,6 +102,10 @@ def analysis_detail(request, analysis_id):
     except Exception:
         pass
 
+    has_upvoted = False
+    if request.user.is_authenticated:
+        has_upvoted = analysis.upvotes.filter(id=request.user.id).exists()
+
     context = {
         "analysis": analysis,
         "annotations": annotations,
@@ -111,6 +121,7 @@ def analysis_detail(request, analysis_id):
         "circuit_name": circuit_name,
         "country_flag": country_flag,
         "year": year,
+        "has_upvoted": has_upvoted,
     }
     return render(request, "f1_analytics/analysis_detail.html", context)
 

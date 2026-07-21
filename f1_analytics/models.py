@@ -11,6 +11,11 @@ class SavedAnalysis(models.Model):
     lap_number_1 = models.IntegerField(default=1)
     lap_number_2 = models.IntegerField(default=1)
     created_at = models.DateTimeField(auto_now_add=True)
+    upvotes = models.ManyToManyField(User, related_name='upvoted_analyses', blank=True)
+
+    @property
+    def total_upvotes(self):
+        return self.upvotes.count()
 
     def __str__(self):
         return f"{self.title} (Session: {self.session_key})"

@@ -3,7 +3,13 @@
 
 {% block content %}
 <div class="mb-10">
-    <h1 class="text-3xl font-bold mb-6 text-white">{{ analysis.title }}</h1>
+    <div class="flex items-center space-x-4 mb-6">
+        <h1 class="text-3xl font-bold text-white">{{ analysis.title }}</h1>
+        <button class="upvote-btn flex items-center space-x-2 {% if has_upvoted %}text-blue-500{% else %}text-gray-400{% endif %} hover:text-blue-400 transition-colors" data-id="{{ analysis.id }}" onclick="toggleUpvote(this, {{ analysis.id }})">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"/></svg>
+            <span class="upvote-count font-bold text-2xl">{{ analysis.total_upvotes }}</span>
+        </button>
+    </div>
 
     <div
         class="flex flex-wrap items-center justify-between gap-6 bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-lg">
@@ -229,4 +235,53 @@
 }
 </script>
 <script src="{% static 'js/analysis_detail.js' %}"></script>
+<script>
+async function toggleUpvote(btn, analysisId) {
+    {% if not user.is_authenticated %}
+    alert("You must be logged in to upvote.");
+    return;
+    {% endif %}
+    
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    try {
+        const response = await fetch(`/api/analyses/${analysisId}/upvote`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            }
+        });
+        
+        if (!response.ok) throw new Error('Failed to toggle upvote');
+        
+        const data = await response.json();
+        const countSpan = btn.querySelector('.upvote-count');
+        countSpan.textContent = data.upvotes;
+        
+        if (data.has_upvoted) {
+            btn.classList.remove('text-gray-400');
+            btn.classList.add('text-blue-500');
+        } else {
+            btn.classList.remove('text-blue-500');
+            btn.classList.add('text-gray-400');
+        }
+    } catch (e) {
+        console.error(e);
+        alert('Error updating upvote status.');
+    }
+}
+</script>
 {% endblock %}

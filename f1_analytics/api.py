@@ -242,3 +242,27 @@ def create_comment(request, payload: CommentSchema):
         text=comment.text,
         created_at=comment.created_at.strftime("%b %d, %Y, %H:%M"),
     )
+
+
+# --- Upvote schemas and endpoints ---
+class UpvoteOutSchema(Schema):
+    upvotes: int
+    has_upvoted: bool
+
+
+@api.post("/analyses/{int:analysis_id}/upvote", auth=django_auth, response=UpvoteOutSchema)
+def toggle_upvote(request, analysis_id: int):
+    """Toggle the current user's upvote on a specific analysis."""
+    analysis = get_object_or_404(SavedAnalysis, id=analysis_id)
+    has_upvoted = False
+    
+    if request.user in analysis.upvotes.all():
+        analysis.upvotes.remove(request.user)
+    else:
+        analysis.upvotes.add(request.user)
+        has_upvoted = True
+        
+    return UpvoteOutSchema(
+        upvotes=analysis.total_upvotes,
+        has_upvoted=has_upvoted
+    )
